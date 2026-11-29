@@ -273,7 +273,7 @@ export function build(rt: Runtime) {
       p_stars_player(t, "1", "2");
       t.switchCostume("nul");
       p_chain_counter(t, "2", item(G.l.P_Chain, 2));
-      if ((lt(rt.pickRandom(15, 150), (num((num(item(G.l.P_Chain, 2)) * 2.5)) + 1)) && !listContains(G.l.P_Stunlock, 1))) {
+      if ((lt(rt.pickRandom(15, 150, 2114636681), (num((num(item(G.l.P_Chain, 2)) * 2.5)) + 1)) && !listContains(G.l.P_Stunlock, 1))) {
         rt.startSound(t, "X2");
         p_make_particle(t, "1", "Toasty", "0", " ", " ");
       }
@@ -306,7 +306,7 @@ export function build(rt: Runtime) {
         }
         t.setDirection(90);
         if (listContains(t.l.DATA_offset, t.costumeName())) {
-          t.setDirection(num(rt.pickRandom(0, 300)));
+          t.setDirection(num(rt.pickRandom(0, 300, 200215318)));
         }
         if (listContains(t.l.DATA_Turnplayer, t.v.genID)) {
           t.setEffect("ghost", 15);
@@ -320,8 +320,8 @@ export function build(rt: Runtime) {
         if (!contains(t.costumeName(), "ad")) { f.pc = 1; continue; }
         p_the_three_misc_ateers_1_2_3(t, 10, "", "");
         p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 110, "", 90, "0", "0", "", "", "", "0");
-        t.setXY(num(rt.pickRandom(-300, 300)), num(rt.pickRandom(-100, 250)));
-        f.l[0] = Math.round(num(rt.pickRandom(90, 200)));
+        t.setXY(num(rt.pickRandom(-300, 300, 32439128)), num(rt.pickRandom(-100, 250, 82771985)));
+        f.l[0] = Math.round(num(rt.pickRandom(90, 200, 65994366)));
       case 2:
         f.l[0] = f.l[0]! - 1;
         if (!(f.l[0]! >= 0)) { f.pc = 3; continue; }
@@ -363,7 +363,7 @@ export function build(rt: Runtime) {
           t.v.timer = "1";
         }
         if (!eq(t.costumeName(), "nikoFX")) { f.pc = 11; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(90, 140), "", rt.pickRandom(0, 300), "", "", rt.pickRandom(-200, 200), rt.pickRandom(0, 300), "", "");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(90, 140, 804209602), "", rt.pickRandom(0, 300, 720321507), "", "", rt.pickRandom(-200, 200, 703543888), rt.pickRandom(0, 300, 753876745), "", "");
         t.v.misc2 = "0";
         f.l[3] = Math.round(10);
       case 12:
@@ -403,23 +403,23 @@ export function build(rt: Runtime) {
       case 19:
       case 14:
         if (!eq(t.costumeName(), "zapFX1")) { f.pc = 20; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 45), "", rt.pickRandom(0, 300), "", 100, rt.pickRandom(-17, 17), rt.pickRandom(4, 56), ("zapFX" + String(rt.pickRandom(1, 3))), "");
-        t.v.misc1 = rt.pickRandom(5, 2);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 45, 619655793), "", rt.pickRandom(0, 300, 602878174), "", 100, rt.pickRandom(-17, 17, 518990079), rt.pickRandom(4, 56, 502212460), ("zapFX" + String(rt.pickRandom(1, 3, 552545317))), "");
+        t.v.misc1 = rt.pickRandom(5, 2, 1441707540);
         f.l[18] = Math.round(5);
       case 21:
         f.l[18] = f.l[18]! - 1;
         if (!(f.l[18]! >= 0)) { f.pc = 22; continue; }
-        p_FX_Move_step_changex_changey(t, rt.pickRandom(5, -5), "", "");
-        p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "", "", "", rt.pickRandom(0, 300), "", "", "", "", "", -9, "");
+        p_FX_Move_step_changex_changey(t, rt.pickRandom(5, -5, 1475262778), "", "");
+        p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "", "", "", rt.pickRandom(0, 300, 1374597064), "", "", "", "", "", -9, "");
         f.pc = 21; return Ctl.Yield;
       case 22:
-        f.l[19] = Math.round(num(rt.pickRandom(5, 11)));
+        f.l[19] = Math.round(num(rt.pickRandom(5, 11, 1324264207)));
       case 23:
         f.l[19] = f.l[19]! - 1;
         if (!(f.l[19]! >= 0)) { f.pc = 24; continue; }
         t.v.misc1 = (num(t.v.misc1) * 0.96);
-        p_FX_Move_step_changex_changey(t, rt.pickRandom(5, -5), "", "");
-        p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "", "", "", rt.pickRandom(0, 300), -1, "", "", "", "", "", "");
+        p_FX_Move_step_changex_changey(t, rt.pickRandom(5, -5, 1357819445), "", "");
+        p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "", "", "", rt.pickRandom(0, 300, 1341041826), -1, "", "", "", "", "", "");
         f.pc = 23; return Ctl.Yield;
       case 24:
         f.l[20] = Math.round(5);
@@ -431,8 +431,8 @@ export function build(rt: Runtime) {
       case 26:
       case 20:
         if (!eq(t.costumeName(), "StrongATK")) { f.pc = 27; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 190, "", rt.pickRandom(0, 300), "", 100, "0", rt.pickRandom(55, 39), "", "");
-        t.v.misc1 = rt.pickRandom(1, 2);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 190, "", rt.pickRandom(0, 300, 1290708969), "", 100, "0", rt.pickRandom(55, 39, 1273931350), "", "");
+        t.v.misc1 = rt.pickRandom(1, 2, 1089377541);
         f.l[21] = Math.round(9);
       case 28:
         f.l[21] = f.l[21]! - 1;
@@ -444,7 +444,7 @@ export function build(rt: Runtime) {
         rt.deleteThisClone(t);
       case 27:
         if (!(eq(t.costumeName(), "luckyfx") || eq(t.costumeName(), "evilfx"))) { f.pc = 30; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(155, 70), "", 90, "", 40, rt.pickRandom(-22, 22), rt.pickRandom(0, 45), "", "");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(155, 70, 535767698), "", 90, "", 40, rt.pickRandom(-22, 22, 435101984), rt.pickRandom(0, 45, 485434841), "", "");
         t.v.misc1 = "3";
         f.l[22] = Math.round(5);
       case 31:
@@ -468,8 +468,8 @@ export function build(rt: Runtime) {
       case 34:
       case 30:
         if (!eq(t.costumeName(), "coldFX")) { f.pc = 35; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 70), "", rt.pickRandom(0, 300), "", 100, rt.pickRandom(-12, 12), rt.pickRandom(14, 45), "", "");
-        t.v.misc1 = rt.pickRandom(1, 2);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 70, 2096034681), "", rt.pickRandom(0, 300, 1911333777), "", 100, rt.pickRandom(-12, 12, 1861000920), rt.pickRandom(14, 45, 1877778539), "", "");
+        t.v.misc1 = rt.pickRandom(1, 2, 1961666634);
         f.l[24] = Math.round(5);
       case 36:
         f.l[24] = f.l[24]! - 1;
@@ -479,7 +479,7 @@ export function build(rt: Runtime) {
         t.moveSteps(t.v.misc1);
         f.pc = 36; return Ctl.Yield;
       case 37:
-        f.l[25] = Math.round(num(rt.pickRandom(5, 11)));
+        f.l[25] = Math.round(num(rt.pickRandom(5, 11, 1944889015)));
       case 38:
         f.l[25] = f.l[25]! - 1;
         if (!(f.l[25]! >= 0)) { f.pc = 39; continue; }
@@ -496,9 +496,9 @@ export function build(rt: Runtime) {
       case 41:
       case 35:
         if (!eq(t.costumeName(), "Bubble")) { f.pc = 42; continue; }
-        rt.startSound(t, ("bubble" + String(rt.pickRandom(1, 3))));
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 70), "", rt.pickRandom(0, 300), "", 100, "", "34", "", "");
-        t.v.misc1 = rt.pickRandom(1, 4);
+        rt.startSound(t, ("bubble" + String(rt.pickRandom(1, 3, 1844223301))));
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 70, 1793890444), "", rt.pickRandom(0, 300, 1810668063), "", 100, "", "34", "", "");
+        t.v.misc1 = rt.pickRandom(1, 4, 15514414);
         f.l[27] = Math.round(5);
       case 43:
         f.l[27] = f.l[27]! - 1;
@@ -508,7 +508,7 @@ export function build(rt: Runtime) {
         t.moveSteps(t.v.misc1);
         f.pc = 43; return Ctl.Yield;
       case 44:
-        f.l[28] = Math.round(num(rt.pickRandom(5, 11)));
+        f.l[28] = Math.round(num(rt.pickRandom(5, 11, 2146220443)));
       case 45:
         f.l[28] = f.l[28]! - 1;
         if (!(f.l[28]! >= 0)) { f.pc = 46; continue; }
@@ -516,7 +516,7 @@ export function build(rt: Runtime) {
         t.moveSteps(t.v.misc1);
         f.pc = 45; return Ctl.Yield;
       case 46:
-        rt.startSound(t, ("pop" + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, ("pop" + String(rt.pickRandom(1, 3, 65847271))));
         f.l[29] = Math.round(3);
       case 47:
         f.l[29] = f.l[29]! - 1;
@@ -526,8 +526,8 @@ export function build(rt: Runtime) {
       case 48:
       case 42:
         if (!(eq(t.costumeName(), "HitStar") || eq(t.costumeName(), "HitCoin"))) { f.pc = 49; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(70, 40), "", rt.pickRandom(0, 300), "0", "0", "", "34", "", "0");
-        t.v.misc1 = rt.pickRandom(7, 13);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(70, 40, 300733937), "", rt.pickRandom(0, 300, 250401080), "0", "0", "", "34", "", "0");
+        t.v.misc1 = rt.pickRandom(7, 13, 267178699);
         f.l[30] = Math.round(5);
       case 50:
         f.l[30] = f.l[30]! - 1;
@@ -593,21 +593,21 @@ export function build(rt: Runtime) {
       case 69:
       case 67:
         if (!contains(t.costumeName(), "fog")) { f.pc = 71; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 50), "", 90, rt.pickRandom(-4, 7), rt.pickRandom(-6, 10), "", "", ("smoke" + String(rt.pickRandom(1, 3))), 100);
-        t.setXY(num(rt.pickRandom(250, -250)), num(rt.pickRandom(40, -50)));
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 50, 669789971), "", 90, rt.pickRandom(-4, 7, 753678066), rt.pickRandom(-6, 10, 770455685), "", "", ("smoke" + String(rt.pickRandom(1, 3, 720122828))), 100);
+        t.setXY(num(rt.pickRandom(250, -250, 921454256)), num(rt.pickRandom(40, -50, 938231875)));
         return rt.call(th, f, U_s_nowarp, [], false, 72, 72, 72, 1);
       case 72:
       case 71:
         if (!contains(t.costumeName(), "smoke")) { f.pc = 74; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 50), "", 90, rt.pickRandom(-4, 7), rt.pickRandom(-12, 12), "", "", ("smoke" + String(rt.pickRandom(1, 3))), 100);
-        t.setXY(num(rt.pickRandom(250, -250)), num(rt.pickRandom(0, -50)));
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 50, 1005342351), "", 90, rt.pickRandom(-4, 7, 283956318), rt.pickRandom(-12, 12, 401399651), "", "", ("smoke" + String(rt.pickRandom(1, 3, 502065365))), 100);
+        t.setXY(num(rt.pickRandom(250, -250, 468510127)), num(rt.pickRandom(0, -50, 1894556158)));
         return rt.call(th, f, U_s_nowarp, [], false, 75, 75, 75, 1);
       case 75:
       case 74:
         if (!contains(t.costumeName(), "dust")) { f.pc = 76; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(34, 45), "", "", rt.pickRandom(-12, 10), rt.pickRandom(-8, 2), "", "", "", rt.pickRandom(23, 14));
-        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-1, -2), rt.pickRandom(-1.1, 1.1), rt.pickRandom(-8.8, 8.8));
-        t.setXY(num(rt.pickRandom(230, -230)), 200);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(34, 45, 2095887586), "", "", rt.pickRandom(-12, 10, 2112665205), rt.pickRandom(-8, 2, 2062332348), "", "", "", rt.pickRandom(23, 14, 232637723));
+        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-1, -2, 249415342), rt.pickRandom(-1.1, 1.1, 266192961), rt.pickRandom(-8.8, 8.8, 282970580));
+        t.setXY(num(rt.pickRandom(230, -230, 299748199)), 200);
       case 77:
         if ((lt(t.yPosition(), -130) && rt.touching(t, "_edge_"))) { f.pc = 78; continue; }
         p_FX_Move_step_changex_changey(t, "", t.v.misc2, -1);
@@ -625,8 +625,8 @@ export function build(rt: Runtime) {
       case 80:
       case 76:
         if (!contains(t.costumeName(), "drop")) { f.pc = 81; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 130), "", 90, "", rt.pickRandom(-8, 2), "", "", "", rt.pickRandom(12, 56));
-        t.setXY(num(rt.pickRandom(270, -270)), 300);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(100, 130, 165527247), "", 90, "", rt.pickRandom(-8, 2, 182304866), "", "", "", rt.pickRandom(12, 56, 199082485));
+        t.setXY(num(rt.pickRandom(270, -270, 2094901848)), 300);
         t.v.misc1 = -1;
       case 82:
         if (lt(t.yPosition(), (num((-50 + num(G.v.Scroll_Y_display))) * num(G.v.camera)))) { f.pc = 83; continue; }
@@ -644,9 +644,9 @@ export function build(rt: Runtime) {
       case 85:
       case 81:
         if (!contains(t.costumeName(), "rain")) { f.pc = 86; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(45, 80), "lr", "", "0", rt.pickRandom(-8, 2), "", "", "", "");
-        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-16, -34), rt.pickRandom(-1.1, 1.1), rt.pickRandom(-8.8, 8.8));
-        t.setXY(num(rt.pickRandom(190, -270)), 300);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(45, 80, 48083914), "lr", "", "0", rt.pickRandom(-8, 2, 64861533), "", "", "", "");
+        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-16, -34, 1960680896), rt.pickRandom(-1.1, 1.1, 1977458515), rt.pickRandom(-8.8, 8.8, 1994236134));
+        t.setXY(num(rt.pickRandom(190, -270, 769521531)), 300);
       case 87:
         if (lt(t.yPosition(), (num((0 + num(G.v.Scroll_Y_display))) * num(G.v.camera)))) { f.pc = 88; continue; }
         p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "", "", "", "", "", "", "", "", "3", "", "");
@@ -663,9 +663,9 @@ export function build(rt: Runtime) {
       case 90:
       case 86:
         if (!(contains(t.costumeName(), "snow") || contains(t.costumeName(), "sparkle"))) { f.pc = 91; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(20, 30), "", "", "0", "", "", "", "", rt.pickRandom(56, 1));
-        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-9, -17), rt.pickRandom(-1.1, 1.1), rt.pickRandom(-8.8, 8.8));
-        t.setXY(num(rt.pickRandom(230, -230)), 200);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(20, 30, 652078198), "", "", "0", "", "", "", "", rt.pickRandom(56, 1, 668855817));
+        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-9, -17, 685633436), rt.pickRandom(-1.1, 1.1, 702411055), rt.pickRandom(-8.8, 8.8, 719188674));
+        t.setXY(num(rt.pickRandom(230, -230, 735966293)), 200);
       case 92:
         if ((lt(t.yPosition(), -130) && rt.touching(t, "_edge_"))) { f.pc = 93; continue; }
         p_fall_part(t);
@@ -680,10 +680,10 @@ export function build(rt: Runtime) {
       case 95:
       case 91:
         if (!contains(t.costumeName(), "leaf")) { f.pc = 96; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(50, 116), "", "", "", rt.pickRandom(-8, 2), "", "", "", rt.pickRandom(4, 12));
-        t.setEffect("color", rt.pickRandom(item(G.l.Num_D_StageLeaf, (indexOf(G.l.Num_D_StageLeaf, ("st" + String(G.v.stage))) + 1)), item(G.l.Num_D_StageLeaf, (indexOf(G.l.Num_D_StageLeaf, ("st" + String(G.v.stage))) + 2))));
-        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-12, -24), rt.pickRandom(-1.1, 1.1), rt.pickRandom(-8.8, 8.8));
-        t.setXY(num(rt.pickRandom(230, -230)), 200);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(50, 116, 568190103), "", "", "", rt.pickRandom(-8, 2, 584967722), "", "", "", rt.pickRandom(4, 12, 601745341));
+        t.setEffect("color", rt.pickRandom(item(G.l.Num_D_StageLeaf, (indexOf(G.l.Num_D_StageLeaf, ("st" + String(G.v.stage))) + 1)), item(G.l.Num_D_StageLeaf, (indexOf(G.l.Num_D_StageLeaf, ("st" + String(G.v.stage))) + 2)), 1331253313));
+        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(-12, -24, 383636294), rt.pickRandom(-1.1, 1.1, 1306353755), rt.pickRandom(-8.8, 8.8, 1339908993));
+        t.setXY(num(rt.pickRandom(230, -230, 1373464231)), 200);
       case 97:
         if (((lt(t.yPosition(), -130) && rt.touching(t, "_edge_")) || rt.touching(t, "Players"))) { f.pc = 98; continue; }
         p_fall_part(t);
@@ -700,9 +700,9 @@ export function build(rt: Runtime) {
       case 96:
         if (!contains(t.costumeName(), "fetti")) { f.pc = 101; continue; }
         t.show();
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(89, 160), "", "", rt.pickRandom(-12, 900), rt.pickRandom(-8, 40), "", "", "", "0");
-        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(12, 67), rt.pickRandom(-1.1, 1.1), rt.pickRandom(-8.8, 8.8));
-        t.setXY(num(rt.pickRandom(230, -230)), -140);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(89, 160, 1256020898), "", "", rt.pickRandom(-12, 900, 1272798517), rt.pickRandom(-8, 40, 920468518), "", "", "", "0");
+        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(12, 67, 937246137), rt.pickRandom(-1.1, 1.1, 970801375), rt.pickRandom(-8.8, 8.8, 1004356613));
+        t.setXY(num(rt.pickRandom(230, -230, 752743912)), -140);
       case 102:
         if (lt(t.v.misc1, 0.5)) { f.pc = 103; continue; }
         t.v.misc1 = (num(t.v.misc1) * 0.8);
@@ -713,7 +713,7 @@ export function build(rt: Runtime) {
       case 103:
       case 104:
         if (((lt(t.yPosition(), -130) && rt.touching(t, "_edge_")) || lt(t.v.misc1, -24))) { f.pc = 105; continue; }
-        t.v.misc1 = num(t.v.misc1) + num(rt.pickRandom(0, "-.5"));
+        t.v.misc1 = num(t.v.misc1) + num(rt.pickRandom(0, "-.5", 2027791372));
         p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "", "", t.v.mics3, "", "", "", "", "", "1", "", "");
         p_FX_Move_step_changex_changey(t, "", t.v.misc2, -1.4);
         p_mod_costume_math(t, "fetti", t.v.misc1, "3", "1");
@@ -749,7 +749,7 @@ export function build(rt: Runtime) {
       case 110:
       case 109:
         if (!contains(t.costumeName(), "launch")) { f.pc = 115; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 110, "", rt.pickRandom(1, 300), rt.timer(), "3", "", 21, "launch1", 15);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 110, "", rt.pickRandom(1, 300, 266487151), rt.timer(), "3", "", 21, "launch1", 15);
         f.l[41] = Math.round(20);
       case 116:
         f.l[41] = f.l[41]! - 1;
@@ -779,7 +779,7 @@ export function build(rt: Runtime) {
       case 120:
       case 118:
         if (!contains(t.costumeName(), "walk")) { f.pc = 121; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(90, 115), "", rt.pickRandom(1, 300), rt.pickRandom(-20, 20), rt.pickRandom(-6, 5), "", "", ("walk" + String(rt.pickRandom(1, 3))), "");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(90, 115, 14822866), "", rt.pickRandom(1, 300, 31600485), rt.pickRandom(-20, 20, 2128751276), rt.pickRandom(-6, 5, 2044863181), "", "", ("walk" + String(rt.pickRandom(1, 3, 1994530324))), "");
         f.l[43] = Math.round(20);
       case 122:
         f.l[43] = f.l[43]! - 1;
@@ -816,8 +816,8 @@ export function build(rt: Runtime) {
       case 129:
       case 127:
         if (!contains(t.costumeName(), "jump")) { f.pc = 130; continue; }
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(90, 115), "", rt.pickRandom(70, -70), rt.pickRandom(-20, 20), rt.pickRandom(-6, 5), "", "", ("walk" + String(rt.pickRandom(1, 3))), "");
-        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(0.2, "4.0"), "", "");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(90, 115, 1877086991), "", rt.pickRandom(70, -70, 1826754134), rt.pickRandom(-20, 20, 1843531753), rt.pickRandom(-6, 5, 1793198896), "", "", ("walk" + String(rt.pickRandom(1, 3, 1809976515))), "");
+        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(0.2, "4.0", 1759643658), "", "");
         f.l[46] = Math.round(20);
       case 131:
         f.l[46] = f.l[46]! - 1;
@@ -833,21 +833,21 @@ export function build(rt: Runtime) {
       case 134:
         f.l[47] = f.l[47]! - 1;
         if (!(f.l[47]! >= 0)) { f.pc = 135; continue; }
-        p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "2", "", "", rt.pickRandom(1, 200), "5", "", "", "5", "", "", "");
+        p_FXLoops_c_col_setc_diradd_dirset_sizec_sizeset_gs_gc_layer_bradd_brset(t, "2", "", "", rt.pickRandom(1, 200, 1742866039), "5", "", "", "5", "", "", "");
         f.pc = 134; return Ctl.Yield;
       case 135:
       case 133:
         if (!contains(t.costumeName(), "gameover")) { f.pc = 137; continue; }
         if (!eq(t.costumeName(), "aigameover1")) { f.pc = 139; continue; }
         t.setXY(num(item(G.l.rmpg, 1)), num(item(G.l.rmpg, 2)));
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 80, "", 90, rt.pickRandom(1, 200), "0", "0", 40, "gameover", "");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 80, "", 90, rt.pickRandom(1, 200, 1625422706), "0", "0", 40, "gameover", "");
         t.show();
         return rt.call(th, f, U_FX_cycle_cost_size_direction_all_leftright_none_repeat_spacing_rbow_nowarp, ["gameover", 80, 90, "all", "6", 0.05, "1"], false, 141, 141, 141, 2);
       case 141:
         t.hide();
         f.pc = 138; continue;
       case 139:
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 100, "", 90, rt.pickRandom(-10, 10), "0", "0", 40, "gameover", "");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 100, "", 90, rt.pickRandom(-10, 10, 1591867468), "0", "0", 40, "gameover", "");
         t.show();
         return rt.call(th, f, U_FX_cycle_cost_size_direction_all_leftright_none_repeat_spacing_rbow_nowarp, ["gameover", 100, 90, "all", "6", 0.05, "1"], false, 143, 143, 143, 2);
       case 143:
@@ -885,7 +885,7 @@ export function build(rt: Runtime) {
       p_make_particle(t, "2", "HitFx1", "0", " ", " ");
       p_stars_player(t, "", "1");
       p_chain_counter(t, "1", item(G.l.P_Chain, 1));
-      if ((lt(rt.pickRandom(7, 150), (num((num(item(G.l.P_Chain, 1)) * 2.5)) + 1)) && !listContains(G.l.P_Stunlock, 1))) {
+      if ((lt(rt.pickRandom(7, 150, 417485722), (num((num(item(G.l.P_Chain, 1)) * 2.5)) + 1)) && !listContains(G.l.P_Stunlock, 1))) {
         rt.startSound(t, "X2");
         p_make_particle(t, "2", "Toasty", "0", " ", " ");
       }
@@ -1068,21 +1068,21 @@ export function build(rt: Runtime) {
       replaceItem(G.l.ram, 31, Math.abs(num((num((num(G.v.thunder) / 56)) - num((num(mod(num((rt.timer() * 5)), 8)) / 26))))));
       if (eq(G.v.rain, 1)) {
         replaceItem(G.l.Num_L_PostProcessing, 6, 12);
-        if (eq(rt.pickRandom(1, 3), 1)) {
+        if (eq(rt.pickRandom(1, 3, 1409217354), 1)) {
           addTo(G.l.Num_G_ParticlesActive, "1:rain:0: : ");
-          replaceItem(G.l.Num_L_PostProcessing, 8, rt.pickRandom(2, 8));
-          if (eq(rt.pickRandom(1, 5), 1)) {
+          replaceItem(G.l.Num_L_PostProcessing, 8, rt.pickRandom(2, 8, 1425994973));
+          if (eq(rt.pickRandom(1, 5, 1392439735), 1)) {
             addTo(G.l.Num_G_ParticlesActive, "1:smoke1:0: : ");
           }
         }
-        if (eq(rt.pickRandom(1, 250), 50)) {
-          G.v.thunder = rt.pickRandom(1, 6);
+        if (eq(rt.pickRandom(1, 250, 1207885926), 50)) {
+          G.v.thunder = rt.pickRandom(1, 6, 1174330688);
           rt.broadcast("thunder");
         }
       } else {
         if (bool(item(G.l.Num_D_StageParticle, G.v.stage))) {
           p_List_Input_Key(t, item(G.l.Num_D_StageParticle, G.v.stage), ":");
-          if (eq(rt.pickRandom(item(t.l.Local_Return2, 2), item(t.l.Local_Return2, 3)), item(t.l.Local_Return2, 2))) {
+          if (eq(rt.pickRandom(item(t.l.Local_Return2, 2), item(t.l.Local_Return2, 3), 1824454167), item(t.l.Local_Return2, 2))) {
             addTo(G.l.Num_G_ParticlesActive, ("1:" + (String(item(t.l.Local_Return2, 1)) + "1:0: : ")));
           }
         }
@@ -1100,7 +1100,7 @@ export function build(rt: Runtime) {
           p_stageeffect(t, 19, "4", 2.2);
         }
       }
-      if ((eq(G.v.rampage, 1) && eq(rt.pickRandom(1, 130), 1))) {
+      if ((eq(G.v.rampage, 1) && eq(rt.pickRandom(1, 130, 1694436877), 1))) {
         rt.broadcast("dummy");
       }
       p_modcon_br_modif(t, 500, "dummy", "lol");
@@ -1111,10 +1111,10 @@ export function build(rt: Runtime) {
       p_modcon_br_modif(t, 60, "ad", 25);
       p_modcon_br_modif(t, 20, "fog", 21);
       p_modcon_br_modif(t, 20, "bomb", 24);
-      if ((bool(item(G.l.Num_G_Power, 1)) && eq(rt.pickRandom(1, 7), 1))) {
+      if ((bool(item(G.l.Num_G_Power, 1)) && eq(rt.pickRandom(1, 7, 1660881639), 1))) {
         addTo(G.l.Num_G_ParticlesActive, "1:zapFX1:0: : ");
       }
-      if ((bool(item(G.l.Num_G_Power, 2)) && eq(rt.pickRandom(1, 7), 1))) {
+      if ((bool(item(G.l.Num_G_Power, 2)) && eq(rt.pickRandom(1, 7, 1442772592), 1))) {
         addTo(G.l.Num_G_ParticlesActive, "2:zapFX1:0: : ");
       }
     }
@@ -1202,7 +1202,7 @@ export function build(rt: Runtime) {
       rt.startSound(t, ("X" + String(item(G.l.P_Char, 1))));
       rt.broadcast("freeze");
       rt.startSound(t, "dead");
-      rt.startSound(t, ("Hit" + String(rt.pickRandom(1, 5))));
+      rt.startSound(t, ("Hit" + String(rt.pickRandom(1, 5, 166739394))));
       p_make_particle(t, "1", "gameover", "0", " ", " ");
       rt.broadcast("celebration!");
       replaceItem(G.l.Num_T_towerawardtrack, 3, (num(item(G.l.Num_T_towerawardtrack, 3)) + 1));
@@ -1240,7 +1240,7 @@ export function build(rt: Runtime) {
         rt.startSound(t, ("X" + String(item(G.l.P_Char, 2))));
         rt.broadcast("freeze");
         rt.startSound(t, "dead");
-        rt.startSound(t, ("Hit" + String(rt.pickRandom(1, 5))));
+        rt.startSound(t, ("Hit" + String(rt.pickRandom(1, 5, 1911560186))));
         p_make_particle(t, "2", "gameover", "0", " ", " ");
         rt.broadcast("celebration!");
       case 1:
@@ -1343,7 +1343,7 @@ export function build(rt: Runtime) {
       t.v.misc1 = "1";
       p_goTo_P(t, "1");
       t.switchCostume("NikoFX");
-      p_multiple(t, rt.pickRandom(1, 3));
+      p_multiple(t, rt.pickRandom(1, 3, 1492119711));
       t.switchCostume("nul");
     }
   }
@@ -1354,7 +1354,7 @@ export function build(rt: Runtime) {
       t.v.misc1 = "2";
       p_goTo_P(t, "2");
       t.switchCostume("NikoFX");
-      p_multiple(t, rt.pickRandom(1, 3));
+      p_multiple(t, rt.pickRandom(1, 3, 2012225900));
       t.switchCostume("nul");
     }
   }
@@ -1473,7 +1473,7 @@ export function build(rt: Runtime) {
       switch (f.pc) {
       case 0:
         if (!eq(t.costumeName(), "nul")) { f.pc = 1; continue; }
-        f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * num(rt.pickRandom(0.2, 1.56)));
+        f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * num(rt.pickRandom(0.2, 1.56, 66367870)));
         rt.requestRedraw(); f.pc = 2; return Ctl.Yield;
       case 2:
         if (rt.currentMSecs - f.l[0]! < f.l[1]!) return Ctl.Yield;
@@ -1495,7 +1495,7 @@ export function build(rt: Runtime) {
   /** when I receive SNOW #33 */
   function s33(t: T): void {
     if (eq(t.costumeName(), "nul")) {
-      p_make_particle(t, "1", ("snow" + String(rt.pickRandom(1, 3))), "0", "", "");
+      p_make_particle(t, "1", ("snow" + String(rt.pickRandom(1, 3, 1039418188))), "0", "", "");
     }
   }
 
@@ -1504,7 +1504,7 @@ export function build(rt: Runtime) {
     if (eq(t.costumeName(), "nul")) {
       p_goTo_P(t, "1");
       t.switchCostume("Bubble");
-      p_multiple(t, rt.pickRandom(2, 1));
+      p_multiple(t, rt.pickRandom(2, 1, 938804058));
       t.switchCostume("nul");
     }
   }
@@ -1514,7 +1514,7 @@ export function build(rt: Runtime) {
     if (eq(t.costumeName(), "nul")) {
       p_goTo_P(t, "2");
       t.switchCostume("Bubble");
-      p_multiple(t, rt.pickRandom(2, 1));
+      p_multiple(t, rt.pickRandom(2, 1, 401920250));
       t.switchCostume("nul");
     }
   }
@@ -1548,7 +1548,7 @@ export function build(rt: Runtime) {
       case 3:
         if (!eq(t.costumeName(), "nul")) { f.pc = 5; continue; }
         rt.broadcast("freeze");
-        rt.startSound(t, ("Hit" + String(rt.pickRandom(1, 5))));
+        rt.startSound(t, ("Hit" + String(rt.pickRandom(1, 5, 1935576088))));
         p_goTo_P(t, (3 - num(G.v.winner)));
         t.switchCostume("gameover");
         rt.createClone(t, "_myself_");
@@ -1571,8 +1571,8 @@ export function build(rt: Runtime) {
         f.l[2] = f.l[2]! - 1;
         if (!(f.l[2]! >= 0)) { f.pc = 9; continue; }
         t.changeEffect("ghost", 4);
-        t.setXY(t.x, t.y + num(rt.pickRandom(-4, 4)));
-        t.setXY(t.x + num(rt.pickRandom(-4, 4)), t.y);
+        t.setXY(t.x, t.y + num(rt.pickRandom(-4, 4, 1818132755)));
+        t.setXY(t.x + num(rt.pickRandom(-4, 4, 1801355136)), t.y);
         f.pc = 8; return Ctl.Yield;
       case 9:
         t.switchCostume("nul");
@@ -1684,7 +1684,7 @@ export function build(rt: Runtime) {
   /** when I receive AD #43 */
   function s43(t: T): void {
     if (eq(t.costumeName(), "nul")) {
-      p_make_particle(t, "1", ("ad" + String(rt.pickRandom(1, 5))), "0", "", "");
+      p_make_particle(t, "1", ("ad" + String(rt.pickRandom(1, 5, 794749580))), "0", "", "");
     }
   }
 
@@ -1903,7 +1903,7 @@ export function build(rt: Runtime) {
         if (contains(t.costumeName(), "Action")) {
           t.setXY(0, 0);
           t.setRotationStyle("left-right");
-          t.setDirection(num(rt.pickRandom(1, 360)));
+          t.setDirection(num(rt.pickRandom(1, 360, 1682043495)));
           t.goToFrontBack("front");
           t.goLayers("backward", 3);
         }
@@ -2117,8 +2117,8 @@ export function build(rt: Runtime) {
         if (!eq(G.v.settingmenu, 2)) { f.pc = 3; continue; }
         rt.setVolume(t, (85 * num((num(G.v.VolumeSFX) / 100)))); f.pc = 4; return rt.suspend(th);
       case 4:
-        rt.startSound(t, rt.pickRandom(1, 88));
-        f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * num(rt.pickRandom(0, 0.6)));
+        rt.startSound(t, rt.pickRandom(1, 88, 1024634952));
+        f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * num(rt.pickRandom(0, 0.6, 1091745428)));
         rt.requestRedraw(); f.pc = 5; return Ctl.Yield;
       case 5:
         if (rt.currentMSecs - f.l[0]! < f.l[1]!) return Ctl.Yield;
@@ -2151,7 +2151,7 @@ export function build(rt: Runtime) {
   function s72(t: T): void {
     if (eq(t.costumeName(), "nul")) {
       p_hitsfx(t, "5", "hit", "");
-      t.setEffect("color", rt.pickRandom(1, 300));
+      t.setEffect("color", rt.pickRandom(1, 300, 253063157));
       t.setXY(num(item(G.l.rmpg, 1)), num(item(G.l.rmpg, 2)));
       t.switchCostume("HitFx1");
       rt.createClone(t, "_myself_");
@@ -2419,7 +2419,7 @@ export function build(rt: Runtime) {
     for (;;) {
       switch (f.pc) {
       case 0:
-        t.v.misc1 = rt.pickRandom(-1.7, 1.7);
+        t.v.misc1 = rt.pickRandom(-1.7, 1.7, 1964181616);
         f.l[0] = Math.round(10);
       case 1:
         f.l[0] = f.l[0]! - 1;
@@ -2428,7 +2428,7 @@ export function build(rt: Runtime) {
         t.changeEffect("ghost", -2);
         f.pc = 1; return Ctl.Yield;
       case 2:
-        f.l[1] = Math.round(num(rt.pickRandom(23, 60)));
+        f.l[1] = Math.round(num(rt.pickRandom(23, 60, 2064847330)));
       case 3:
         f.l[1] = f.l[1]! - 1;
         if (!(f.l[1]! >= 0)) { f.pc = 4; continue; }
@@ -2542,9 +2542,9 @@ export function build(rt: Runtime) {
   function p_hitsfx(t: T, a_af: Value, a_type: Value, a_1_2: Value): void {
     rt.startSound(t, ("sub" + String(a_type)));
     if (gt(a_af, 20)) {
-      rt.startSound(t, (("strong" + String(a_type)) + String(rt.pickRandom(1, 2))));
+      rt.startSound(t, (("strong" + String(a_type)) + String(rt.pickRandom(1, 2, 118525108))));
     } else {
-      rt.startSound(t, (String(a_type) + String(rt.pickRandom(1, 3))));
+      rt.startSound(t, (String(a_type) + String(rt.pickRandom(1, 3, 51414632))));
     }
     if (eq(a_type, "kick")) {
       p_make_particle(t, a_1_2, "KickFx1", "0", " ", " ");
@@ -2576,7 +2576,7 @@ export function build(rt: Runtime) {
     } else {
       t.switchCostume("HitStar");
     }
-    for (let i1 = Math.round(num(rt.pickRandom(3, 5))); i1-- > 0; ) {
+    for (let i1 = Math.round(num(rt.pickRandom(3, 5, 1913678757))); i1-- > 0; ) {
       rt.createClone(t, "_myself_");
     }
     t.switchCostume("nul");
@@ -2584,7 +2584,7 @@ export function build(rt: Runtime) {
 
   /** define chain counter %s %s */
   function p_chain_counter(t: T, a_1_2: Value, a_count: Value): void {
-    if ((gt((num(a_count) * 1.5), rt.pickRandom(1, (130 - num((2 * num(item(G.l.T_C_Num, 61))))))) && eq(G.v.fish, 1))) {
+    if ((gt((num(a_count) * 1.5), rt.pickRandom(1, (130 - num((2 * num(item(G.l.T_C_Num, 61))))), 1249230040)) && eq(G.v.fish, 1))) {
       if (!eq(item(G.l.Num_G_Fish_Num, a_1_2), 3)) {
         p_sfx_2(t, a_1_2);
       }
@@ -2729,14 +2729,14 @@ export function build(rt: Runtime) {
         t.v.scanfx = num(t.v.scanfx) + 1;
         deleteOf(G.l.Num_G_NPCsAllowed, indexOf(G.l.Num_G_NPCsAllowed, item(t.l.Local_Return2, t.v.scanfx)));
       }
-      t.v.mycrowd_Num = item(G.l.Num_G_NPCsAllowed, rt.pickRandom(1, G.l.Num_G_NPCsAllowed.length));
+      t.v.mycrowd_Num = item(G.l.Num_G_NPCsAllowed, rt.pickRandom(1, G.l.Num_G_NPCsAllowed.length, 1216366350));
       while (!!listContains(G.l.Num_G_CDuplicates, t.v.mycrowd_Num)) {
-        t.v.mycrowd_Num = item(G.l.Num_G_NPCsAllowed, rt.pickRandom(1, G.l.Num_G_NPCsAllowed.length));
+        t.v.mycrowd_Num = item(G.l.Num_G_NPCsAllowed, rt.pickRandom(1, G.l.Num_G_NPCsAllowed.length, 1149255874));
       }
       t.switchCostume(("Crowd" + String(t.v.mycrowd_Num)));
       addTo(G.l.Num_G_CDuplicates, t.v.mycrowd_Num);
     }
-    t.setXY(num(rt.pickRandom(-270, 270)), -200);
+    t.setXY(num(rt.pickRandom(-270, 270, 821360725)), -200);
     t.v.savex = t.xPosition();
     t.setRotationStyle("left-right");
     t.v.mics3 = "";
@@ -2764,7 +2764,7 @@ export function build(rt: Runtime) {
     } else {
       p_crowd(t);
       for (let i6 = 3; i6-- > 0; ) {
-        addTo(G.l.Num_G_CDuplicates, rt.pickRandom(1, G.v.Num_ofcrowd));
+        addTo(G.l.Num_G_CDuplicates, rt.pickRandom(1, G.v.Num_ofcrowd, 620029297));
       }
     }
     if (bool(item(G.l.Global_GameSettings, 7))) {
@@ -2821,7 +2821,7 @@ export function build(rt: Runtime) {
 
   /** define modcon %s br %s modif %s */
   function p_modcon_br_modif(t: T, a_2: Value, a_b: Value, a_Num: Value): void {
-    if ((listContains(G.l.Num_G_ModifierAll, a_Num) && eq(rt.pickRandom(1, a_2), 1))) {
+    if ((listContains(G.l.Num_G_ModifierAll, a_Num) && eq(rt.pickRandom(1, a_2, 1201162849), 1))) {
       rt.broadcast(String(a_b));
     }
   }
@@ -2845,7 +2845,7 @@ export function build(rt: Runtime) {
       }
     }
     if (eq(item(G.l.Num_G_GameData, 1), 3)) {
-      replaceItem(G.l.P_Char, a_1_2, rt.pickRandom(1, 19));
+      replaceItem(G.l.P_Char, a_1_2, rt.pickRandom(1, 19, 1945556709));
       rt.broadcast("clear projectiles");
       p_check_car(t, a_1_2);
     }
@@ -2859,7 +2859,7 @@ export function build(rt: Runtime) {
       if (!eq(item(G.l.ram, 7), "boss")) {
         replaceItem(G.l.P_Char, 2, item(G.l.Num_G_P2Selection, item(G.l.Num_G_MatchStats, 2)));
         if ((eq(item(G.l.P_Char, 2), "") || eq(item(G.l.P_Char, 2), 0))) {
-          replaceItem(G.l.P_Char, 2, rt.pickRandom(1, 19));
+          replaceItem(G.l.P_Char, 2, rt.pickRandom(1, 19, 1727447662));
         }
         deleteOf(G.l.Num_G_P2Selection, "last");
         rt.broadcast("clear projectiles");
@@ -2870,11 +2870,11 @@ export function build(rt: Runtime) {
       replaceItem(G.l.P_Char, 1, 20);
     }
     if (eq(item(G.l.P_Char, 1), 20)) {
-      replaceItem(G.l.P_Char, 1, rt.pickRandom(1, 19));
+      replaceItem(G.l.P_Char, 1, rt.pickRandom(1, 19, 1324784806));
       rt.broadcast("clear projectiles");
     }
     if (eq(item(G.l.P_Char, 2), 20)) {
-      replaceItem(G.l.P_Char, 2, rt.pickRandom(1, 19));
+      replaceItem(G.l.P_Char, 2, rt.pickRandom(1, 19, 1408672901));
       rt.broadcast("clear projectiles");
     }
   }
@@ -2963,7 +2963,7 @@ export function build(rt: Runtime) {
   function p_grass(t: T): void {
     deleteAll(G.l.Num_L_GrassRandom);
     for (let i12 = 12; i12-- > 0; ) {
-      addTo(G.l.Num_L_GrassRandom, rt.pickRandom(-260, 260));
+      addTo(G.l.Num_L_GrassRandom, rt.pickRandom(-260, 260, 2048510996));
     }
   }
 
@@ -3117,7 +3117,7 @@ export function build(rt: Runtime) {
       t.v.misc1 = "4";
       deleteAll(G.l.Num_G_CDuplicates);
       t.switchCostume("Crowd1");
-      for (let i17 = Math.round(num(rt.pickRandom(1, 7))); i17-- > 0; ) {
+      for (let i17 = Math.round(num(rt.pickRandom(1, 7, 955728772))); i17-- > 0; ) {
         G.v.onscreen_crowd_members = num(G.v.onscreen_crowd_members) + 1;
         t.v.misc1 = num(t.v.misc1) + 1;
         rt.createClone(t, "_myself_");
@@ -3263,8 +3263,8 @@ export function build(rt: Runtime) {
       t.setEffect("color", -Infinity);
     }
     if (contains(a_id, "fx_glare")) {
-      t.setEffect("ghost", (num(rt.pickRandom(0, 5)) + 40));
-      t.setSize(num(rt.pickRandom(99, 100)));
+      t.setEffect("ghost", (num(rt.pickRandom(0, 5, 186246871)) + 40));
+      t.setSize(num(rt.pickRandom(99, 100, 203024490)));
       if (((gt(rt.current("HOUR"), 17) || lt(rt.current("HOUR"), 7)) && !listContains(t.l.Local_Return2, "Global"))) {
         t.setEffect("ghost", 100);
       }
@@ -3325,9 +3325,9 @@ export function build(rt: Runtime) {
 
   /** define ads %s */
   function p_ads(t: T, a_prefix: Value): void {
-    if ((eq(rt.pickRandom(3, 34), 7) && eq(t.v.adtimer, 0))) {
-      t.v.adtimer = rt.pickRandom(3, 12);
-      t.v.ad2 = rt.pickRandom(3, 5);
+    if ((eq(rt.pickRandom(3, 34, 301254536), 7) && eq(t.v.adtimer, 0))) {
+      t.v.adtimer = rt.pickRandom(3, 12, 318032155);
+      t.v.ad2 = rt.pickRandom(3, 5, 267699298);
     }
     if (lt(t.v.adtimer, 0)) {
       t.v.adtimer = "0";

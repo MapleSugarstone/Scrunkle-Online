@@ -791,13 +791,13 @@ export function build(rt: Runtime) {
         if (gt(t.v.shake, 30)) {
           t.v.shake = 30;
         }
-        t.setXY(t.x + num(rt.pickRandom(t.v.shake, (num(t.v.shake) * -1))), t.y);
+        t.setXY(t.x + num(rt.pickRandom(t.v.shake, (num(t.v.shake) * -1), 2084451218)), t.y);
       }
     } else {
       t.goLayers("forward", (15 + num((num((num(G.v.props) + num(G.v.onscreen_crowd_members))) + num(a_1)))));
     }
     if ((contains(t.costumeName(), "Shield") && gt(item(G.l.P_ShieldStun, a_1), 4))) {
-      t.setXY(t.x + num(rt.pickRandom(item(G.l.P_ShieldStun, a_1), (num(item(G.l.P_ShieldStun, a_1)) * -1))), t.y);
+      t.setXY(t.x + num(rt.pickRandom(item(G.l.P_ShieldStun, a_1), (num(item(G.l.P_ShieldStun, a_1)) * -1), 322319046)), t.y);
     }
     if (eq(a_1, 3)) {
       t.setEffect("color", 0);
@@ -917,7 +917,7 @@ export function build(rt: Runtime) {
     replaceItem(G.l.P_ImDashin, t.v.Num, (10 + num(item(G.l.P_ImDashin, t.v.Num))));
     t.v.temptaps = "0";
     addTo(G.l.Num_G_ParticlesActive, (String(t.v.Num) + ":DashFX1:0: : "));
-    rt.startSound(t, ("dodge" + String(rt.pickRandom(1, 3))));
+    rt.startSound(t, ("dodge" + String(rt.pickRandom(1, 3, 435017759))));
   }
 
   /** define Sound Effect %s */
@@ -925,13 +925,13 @@ export function build(rt: Runtime) {
     if (!eq(indexOf(G.l.Num_D_SFX, a_333), 0)) {
       t.v.tempcost = item(G.l.Num_D_SFX, (indexOf(G.l.Num_D_SFX, a_333) + 1));
       if (eq(t.costumeName(), t.v.tempsfx)) {
-        rt.startSound(t, (String(t.v.tempcost) + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, (String(t.v.tempcost) + String(rt.pickRandom(1, 3, 954726590))));
         if (eq(t.v.tempcost, "step")) {
-          rt.startSound(t, ("step" + String(rt.pickRandom(1, 6))));
-          rt.startSound(t, ("grass" + String(rt.pickRandom(1, 3))));
+          rt.startSound(t, ("step" + String(rt.pickRandom(1, 6, 703312568))));
+          rt.startSound(t, ("grass" + String(rt.pickRandom(1, 3, 803978282))));
           rt.startSound(t, "genStep");
-          for (let i1 = Math.round(num(rt.pickRandom(1, 2))); i1-- > 0; ) {
-            addTo(G.l.Num_G_ParticlesActive, (String(t.v.Num) + ((":walk" + String(rt.pickRandom(1, 3))) + ":0: : ")));
+          for (let i1 = Math.round(num(rt.pickRandom(1, 2, 770423044))); i1-- > 0; ) {
+            addTo(G.l.Num_G_ParticlesActive, (String(t.v.Num) + ((":walk" + String(rt.pickRandom(1, 3, 787200663))) + ":0: : ")));
           }
         }
         if (eq(t.v.tempcost, "jumping")) {

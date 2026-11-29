@@ -793,7 +793,7 @@ export function build(rt: Runtime) {
         f.l[0] = f.l[0]! - 1;
         if (!(f.l[0]! >= 0)) { f.pc = 7; continue; }
         G.v.freezeframe = "1";
-        t.setXY(num((num(t.v.misc) + num(rt.pickRandom(-4, 4)))), t.y);
+        t.setXY(num((num(t.v.misc) + num(rt.pickRandom(-4, 4, 947278390)))), t.y);
         f.pc = 6; return Ctl.Yield;
       case 7:
       case 3:
@@ -868,7 +868,7 @@ export function build(rt: Runtime) {
         p_cper_rng_y_h_bool(t, "7", f.a[0], "", "", item(G.l.Num_G_Fish_Num, t.v.p));
         return rt.call(th, f, U_input_cost_in_repeat_nowarp, ["2", "", "0", "", "", "1", "0", "1", "4"], false, 7, 7, 7, 1);
       case 7:
-        p_cper_rng_y_h_bool(t, "2", f.a[0], 80, "", eq(rt.pickRandom(1, 9), 1));
+        p_cper_rng_y_h_bool(t, "2", f.a[0], 80, "", eq(rt.pickRandom(1, 9, 310714606), 1));
         return rt.call(th, f, U_input_cost_in_repeat_nowarp, ["2", "1", "", "", "", "", "", "", "1"], false, 9, 9, 9, 1);
       case 9:
         p_cper_rng_y_h_bool(t, "3", f.a[0], "", "", ((eq(item(G.l.P_Hitstun, (num((3 - num(t.v.p))) + 2)), 1) && !eq(item(G.l.ram, (23 + num(t.v.p))), 1)) && eq(t.v.footsietimer, 0)));
@@ -878,10 +878,10 @@ export function build(rt: Runtime) {
         p_cper_rng_y_h_bool(t, "3", f.a[0], "", "", item(G.l.P_Hitstun, t.v.p));
         return rt.call(th, f, U_input_cost_in_repeat_nowarp, ["2", "", "", "", "", "", "", "1", "1"], false, 13, 13, 13, 1);
       case 13:
-        p_cper_rng_y_h_bool(t, "1", f.a[0], "", "", (!lt(t.v.distanceenemy, 25) || eq(rt.pickRandom(1, 3), 1)));
+        p_cper_rng_y_h_bool(t, "1", f.a[0], "", "", (!lt(t.v.distanceenemy, 25) || eq(rt.pickRandom(1, 3, 142938416), 1)));
         if (!eq(t.v.allow, 2)) { f.pc = 16; continue; }
         if (!gt((t.xPosition() - num(t.v.miscx)), 0)) { f.pc = 18; continue; }
-        if (!(bool(f.a[1]) && eq(rt.pickRandom(1, 2), 1))) { f.pc = 20; continue; }
+        if (!(bool(f.a[1]) && eq(rt.pickRandom(1, 2, 646266986), 1))) { f.pc = 20; continue; }
         return rt.call(th, f, U_go_right_nowarp, [f.a[0]], false, 21, 21, 21, 4);
       case 21:
         f.pc = 19; continue;
@@ -891,7 +891,7 @@ export function build(rt: Runtime) {
       case 19:
         f.pc = 17; continue;
       case 18:
-        if (!(bool(f.a[1]) && eq(rt.pickRandom(1, 2), 1))) { f.pc = 24; continue; }
+        if (!(bool(f.a[1]) && eq(rt.pickRandom(1, 2, 444935558), 1))) { f.pc = 24; continue; }
         return rt.call(th, f, U_go_left_nowarp, [f.a[0]], false, 25, 25, 25, 4);
       case 25:
         f.pc = 23; continue;
@@ -921,7 +921,7 @@ export function build(rt: Runtime) {
         } else {
           t.v.tempmem = item(G.l.Num_MD_CPUPressure, item(G.l.P_Char, t.v.p));
           if (gt(t.v.allow, 1)) {
-            if (eq(rt.pickRandom(1, 3), 1)) {
+            if (eq(rt.pickRandom(1, 3, 1099262699), 1)) {
               p_fav_move(t);
             } else {
               p_ATK(t);
@@ -1019,7 +1019,7 @@ export function build(rt: Runtime) {
     for (;;) {
       switch (f.pc) {
       case 0:
-        f.l[0] = Math.round(num(rt.pickRandom(0, (1 + num((num((9 - num(f.a[1]))) * 3))))));
+        f.l[0] = Math.round(num(rt.pickRandom(0, (1 + num((num((9 - num(f.a[1]))) * 3))), 1541160408)));
       case 1:
         f.l[0] = f.l[0]! - 1;
         if (!(f.l[0]! >= 0)) { f.pc = 2; continue; }
@@ -1454,11 +1454,11 @@ export function build(rt: Runtime) {
 
   /** define aitimer */
   function p_aitimer(t: T): void {
-    if ((eq(rt.pickRandom(1, 30), 1) && eq(t.v.footsietimer, 0))) {
-      if (eq(rt.pickRandom(1, 5), 1)) {
-        t.v.footsietimer = rt.pickRandom(20, 60);
+    if ((eq(rt.pickRandom(1, 30, 1552898376), 1) && eq(t.v.footsietimer, 0))) {
+      if (eq(rt.pickRandom(1, 5, 1569675995), 1)) {
+        t.v.footsietimer = rt.pickRandom(20, 60, 1351566948);
       } else {
-        t.v.footsietimer = rt.pickRandom(5, 20);
+        t.v.footsietimer = rt.pickRandom(5, 20, 1368344567);
       }
     }
     if (gt(t.v.footsietimer, 0)) {
@@ -1564,7 +1564,7 @@ export function build(rt: Runtime) {
       rt.startSound(t, a_sfx);
       replaceItem(G.l.P_Stunlock, t.v.p, "2");
       p_p_update_Num_delta_Plus_set(t, "2", "", a_frame, "set");
-      if ((eq(a_sfx, "fall") && eq(rt.pickRandom(1, 4), 1))) {
+      if ((eq(a_sfx, "fall") && eq(rt.pickRandom(1, 4, 2072710375), 1))) {
         rt.startSound(t, "cartoon-bonk");
         replaceItem(G.l.P_Stunlock, t.v.p, "1");
       }
@@ -1575,7 +1575,7 @@ export function build(rt: Runtime) {
   function p_cper_rng_y_h_bool(t: T, a_key: Value, a_difficulty: Value, a_y: Value, a_dis: Value, a_bool: Value): void {
     t.v.scan4 = item(t.l.cpu_stuff, (num((num(a_key) * 9)) - num((num(a_difficulty) - 1))));
     t.v.allow = "0";
-    if (lt(rt.pickRandom(0, (num((num(t.v.scan4) - num(a_difficulty))) + num((num(t.v.scan4) - num(a_difficulty))))), 1)) {
+    if (lt(rt.pickRandom(0, (num((num(t.v.scan4) - num(a_difficulty))) + num((num(t.v.scan4) - num(a_difficulty)))), 1910120931), 1)) {
       t.v.allow = num(t.v.allow) + 1;
     }
     if (gt(a_y, "")) {
@@ -1626,13 +1626,13 @@ export function build(rt: Runtime) {
   /** define ATK */
   function p_ATK(t: T): void {
     p_else_case(t, "", "", "0", "0", "0", "0", "0", "");
-    replaceItem(t.l.cpuinput, 2, rt.pickRandom(1, 0));
-    if (eq(rt.pickRandom(1, 3), 1)) {
+    replaceItem(t.l.cpuinput, 2, rt.pickRandom(1, 0, 1066399009));
+    if (eq(rt.pickRandom(1, 3, 714069010), 1)) {
       replaceItem(t.l.cpuinput, 6, "1");
     } else {
       replaceItem(t.l.cpuinput, 5, "1");
     }
-    if (eq(rt.pickRandom(1, 4), 1)) {
+    if (eq(rt.pickRandom(1, 4, 730846629), 1)) {
       t.v.tempmem = item(G.l.Num_MD_CPUFavMove, item(G.l.P_Char, t.v.p));
       if (eq(G.v.NPCBattle, 1)) {
         t.v.tempmem = item(G.l.Num_G_ModifierAll, (indexOf(G.l.Num_G_ModifierAll, "fav") + 1));
@@ -1761,7 +1761,7 @@ export function build(rt: Runtime) {
           }
           rt.startSound(t, "wall hit");
           t.v.youonlygetone = num(t.v.youonlygetone) + 1;
-          if (eq(rt.pickRandom(1, 50), 1)) {
+          if (eq(rt.pickRandom(1, 50, 964600462), 1)) {
             t.v.youonlygetone = num(t.v.youonlygetone) + -1;
           }
           G.v.freezeframe = 25;
@@ -1781,7 +1781,7 @@ export function build(rt: Runtime) {
               G.v.hideHUD = "1";
             }
           } else {
-            p_p_update_Num_delta_Plus_set(t, "4", "7", rt.pickRandom(23, -11), "+");
+            p_p_update_Num_delta_Plus_set(t, "4", "7", rt.pickRandom(23, -11, 528382368), "+");
             p_p_update_Num_delta_Plus_set(t, "4", "6", -1.3, "*");
           }
         } else {
@@ -1885,7 +1885,7 @@ export function build(rt: Runtime) {
                 if ((bool(a_shield) && lt(t.v.tec, (10 + num((3 * num(item(G.l.Global_GameSettings, (9 + num(t.v.p)))))))))) {
                   p_tech(t, "tech");
                 } else {
-                  if ((((eq(G.v.P1_AI, 1) && eq(t.v.p, 1)) || (eq(G.v.AIon, 1) && eq(t.v.p, 2))) && eq(rt.pickRandom(1, (num((9 - num(G.v.CPULEVEL))) * 9)), 1))) {
+                  if ((((eq(G.v.P1_AI, 1) && eq(t.v.p, 1)) || (eq(G.v.AIon, 1) && eq(t.v.p, 2))) && eq(rt.pickRandom(1, (num((9 - num(G.v.CPULEVEL))) * 9), 2079765429), 1))) {
                     p_tech(t, "tech");
                   } else {
                     p_DownedState_sfx_frames(t, "fall", 18);
@@ -2177,7 +2177,7 @@ export function build(rt: Runtime) {
                                                         replaceItem(G.l.P_EasterEgg, t.v.p, "0");
                                                         p_p_update_Num_delta_Plus_set(t, "1", "", "Idle", "set");
                                                         p_d(t);
-                                                        t.v.idle = num(t.v.idle) + num(rt.pickRandom(0, 2));
+                                                        t.v.idle = num(t.v.idle) + num(rt.pickRandom(0, 2, 578170772));
                                                       }
                                                     }
                                                   }

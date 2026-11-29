@@ -91,8 +91,8 @@ export function build(rt: Runtime) {
         if (!eq(t.costumeName(), "MusicTrack1")) { f.pc = 2; continue; }
         G.v.aurafarm = "0";
         if (eq(item(G.l.ram, 7), "boss")) {
-          if (eq(rt.pickRandom(1, 4), 1)) {
-            G.v.musicrtrack = item(G.l.z_nameoframpagesongs, rt.pickRandom(1, 3));
+          if (eq(rt.pickRandom(1, 4, 434078157), 1)) {
+            G.v.musicrtrack = item(G.l.z_nameoframpagesongs, rt.pickRandom(1, 3, 1524623392));
             G.v.BPM = item(G.l.Num_D_SongBPMs, (indexOf(G.l.Num_D_SongBPMs, G.v.musicrtrack) + 1));
           } else {
             G.v.musicrtrack = "Boss";
@@ -138,7 +138,7 @@ export function build(rt: Runtime) {
         if (!eq(item(G.l.ram, 6), 2)) { f.pc = 21; continue; }
         return rt.call(th, f, U_fade_out_nowarp, [], false, 23, 23, 23, 3);
       case 23:
-        G.v.song = rt.pickRandom(1, G.v.Num_songs);
+        G.v.song = rt.pickRandom(1, G.v.Num_songs, 1272812012);
         rt.broadcast("list song info");
       case 21:
         f.pc = 14; return Ctl.Yield;

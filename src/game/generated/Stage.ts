@@ -99,8 +99,8 @@ export function build(rt: Runtime) {
         p_collid(t, "");
         t.show();
         if (eq(G.v.stage, 16)) {
-          addTo(G.l.Num_G_SRandom, rt.pickRandom(0, 200));
-          addTo(G.l.Num_G_SRandom, rt.pickRandom(-25, 5));
+          addTo(G.l.Num_G_SRandom, rt.pickRandom(0, 200, 646807650));
+          addTo(G.l.Num_G_SRandom, rt.pickRandom(-25, 5, 630030031));
         }
         f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * 0.1);
         rt.requestRedraw(); f.pc = 2; return Ctl.Yield;

@@ -21,6 +21,13 @@ export const FRAME_MS = 33;
 const MAX_CLONES = 300;
 const DECAY_MS = 25;
 
+/** The 32-bit finalizer from MurmurHash3. */
+function mix32(h: number): number {
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
 /** Thrown to abandon the current thread after it deleted its own clone. */
 export const KILLED = { killed: true };
 
@@ -101,6 +108,12 @@ export class Runtime {
   nextTargetId = 1;
   nextThreadId = 1;
   rng: Rng;
+  /**
+   * Online, each `pick random` block draws from a hash of this seed, the frame, the block and its call count in the
+   * frame. A rollback that changes some draws then leaves every other block's values as they were. Null uses `rng`.
+   */
+  keyedSeed: number | null = null;
+  private siteDraws = new Map<number, number>();
   io = new IoState();
   answer = '';
   questions: Question[] = [];
@@ -198,6 +211,7 @@ export class Runtime {
   /** Runs one frame with the given per-player inputs. */
   stepFrame(inputs: PlayerInput[]): void {
     this.frame++;
+    this.siteDraws.clear();
     this.frameLog = { pen: [], sound: [] };
     this.cloudOut = [];
     if (this.pauseRule && this.updatePause(this.pauseRule, inputs)) {
@@ -967,14 +981,24 @@ export class Runtime {
 
   // ---------------------------------------------------------------- operators
 
-  pickRandom(from: Value, to: Value): number {
+  pickRandom(from: Value, to: Value, site?: number): number {
     const nFrom = toNumber(from);
     const nTo = toNumber(to);
     const low = nFrom <= nTo ? nFrom : nTo;
     const high = nFrom <= nTo ? nTo : nFrom;
     if (low === high) return low;
-    if (isInt(from) && isInt(to)) return low + Math.floor(this.random() * (high + 1 - low));
-    return this.random() * (high - low) + low;
+    const r = site !== undefined && this.keyedSeed !== null ? this.siteRandom(site) : this.random();
+    if (isInt(from) && isInt(to)) return low + Math.floor(r * (high + 1 - low));
+    return r * (high - low) + low;
+  }
+
+  private siteRandom(site: number): number {
+    const n = this.siteDraws.get(site) ?? 0;
+    this.siteDraws.set(site, n + 1);
+    let h = mix32(this.keyedSeed! ^ site);
+    h = mix32(h ^ this.frame);
+    h = mix32(h ^ n);
+    return h / 4294967296;
   }
 
   // ---------------------------------------------------------------- monitors

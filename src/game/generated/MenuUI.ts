@@ -844,35 +844,35 @@ export function build(rt: Runtime) {
         if (!eq(item(G.l.P_Char, 1), 20)) { f.pc = 4; continue; }
       case 5:
         if (!eq(item(G.l.P_Char, 1), 20)) { f.pc = 6; continue; }
-        replaceItem(G.l.P_Char, 1, rt.pickRandom(1, 27));
+        replaceItem(G.l.P_Char, 1, rt.pickRandom(1, 27, 1597319498));
         f.pc = 5; return Ctl.Yield;
       case 6:
       case 4:
         if (!eq(item(G.l.P_Char, 2), 20)) { f.pc = 7; continue; }
       case 8:
         if (!eq(item(G.l.P_Char, 2), 20)) { f.pc = 9; continue; }
-        replaceItem(G.l.P_Char, 2, rt.pickRandom(1, 27));
+        replaceItem(G.l.P_Char, 2, rt.pickRandom(1, 27, 70607753));
         f.pc = 8; return Ctl.Yield;
       case 9:
       case 7:
         if (eq(G.v.stage, G.v.Num_stages)) {
-          G.v.stage = rt.pickRandom(1, (num(G.v.Num_stages) - 1));
+          G.v.stage = rt.pickRandom(1, (num(G.v.Num_stages) - 1), 938445575);
           replaceItem(G.l.ram, 1, "1");
         } else {
           replaceItem(G.l.ram, 1, "");
         }
         if (eq(G.v.platforms_on, 2)) {
-          G.v.platforms_on = rt.pickRandom(1, 0);
-          G.v.StageType = rt.pickRandom(1, 2);
+          G.v.platforms_on = rt.pickRandom(1, 0, 1630727641);
+          G.v.StageType = rt.pickRandom(1, 2, 1664282879);
           replaceItem(G.l.ram, 41, "1");
         } else {
           replaceItem(G.l.ram, 41, "");
         }
         if (eq(G.v.RosterFight, 1)) {
-          G.v.GlobalMode = rt.pickRandom(1, 3);
+          G.v.GlobalMode = rt.pickRandom(1, 3, 1697838117);
         }
         if (eq(G.v.Num_storybattle, 4)) {
-          p_gamesetting_p1_p2_cpui_train_aion_stage_fish_platform(t, item(G.l.P_Char, 1), "2", "0", "0", "1", rt.pickRandom(1, 15), "1", "0");
+          p_gamesetting_p1_p2_cpui_train_aion_stage_fish_platform(t, item(G.l.P_Char, 1), "2", "0", "0", "1", rt.pickRandom(1, 15, 1748170974), "1", "0");
           replaceItem(G.l.P_Char, 2, 99);
           G.v.Gen_crowd = "0";
         }
@@ -2087,7 +2087,7 @@ export function build(rt: Runtime) {
         if (!bool(item(G.l.G_BP, 7))) { f.pc = 44; continue; }
         if ((gt((num(G.v.money) + 1), item(G.l.ram, 65)) || (listContains(G.l.T_LO, 137) && lt(item(G.l.ram, 65), 1000)))) {
           p_evv(t);
-          replaceItem(G.l.ram, 109, rt.pickRandom(1, 30));
+          replaceItem(G.l.ram, 109, rt.pickRandom(1, 30, 1236288806));
           if (!(listContains(G.l.T_LO, 137) && lt(item(G.l.ram, 65), 1000))) {
             G.v.money = num(G.v.money) + num((num(item(G.l.ram, 65)) * -1));
           }
@@ -2592,8 +2592,8 @@ export function build(rt: Runtime) {
       case 2:
         if (!eq(t.costumeName(), "glass")) { f.pc = 8; continue; }
         t.setXY(160, 0);
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(12, 90), "all", rt.pickRandom(1, 455), "", "", "", "", "glass", 23);
-        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(4, 16), rt.pickRandom(-23, 14), "");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(12, 90, 399430916), "all", rt.pickRandom(1, 455, 449763773), "", "", "", "", "glass", 23);
+        p_the_three_misc_ateers_1_2_3(t, rt.pickRandom(4, 16, 432986154), rt.pickRandom(-23, 14, 349098059), "");
         f.l[3] = Math.round(45);
       case 9:
         f.l[3] = f.l[3]! - 1;
@@ -2612,7 +2612,7 @@ export function build(rt: Runtime) {
       case 8:
         if (!eq(t.costumeName(), "liz dead")) { f.pc = 11; continue; }
         t.setXY(160, 0);
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 150, "all", rt.pickRandom(1, 455), "", "", "", "", "liz dead", "0");
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, 150, "all", rt.pickRandom(1, 455, 298765202), "", "", "", "", "liz dead", "0");
         p_the_three_misc_ateers_1_2_3(t, 15, -12, "w");
         return rt.call(th, f, U_Music_Play_track_Num_canc_type_nowarp, ["ElevatorWin", "", ""], false, 13, 13, 13, 1);
       case 13:
@@ -2893,7 +2893,7 @@ export function build(rt: Runtime) {
       case 14:
       case 13:
         if (lt(rt.timer(), 180)) {
-          if (eq(rt.pickRandom(1, 400), 1)) {
+          if (eq(rt.pickRandom(1, 400, 2009736566), 1)) {
             p_event(t);
           }
         }
@@ -2902,19 +2902,19 @@ export function build(rt: Runtime) {
         f.pc = 11; return Ctl.Yield;
       case 10:
         if (!contains(t.costumeName(), "fireworkshot")) { f.pc = 21; continue; }
-        t.setXY(num(rt.pickRandom(-220, 220)), -350);
-        t.v.misc1 = rt.pickRandom(24, 9);
-        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(85, 115), "all", rt.pickRandom(-15, 15), rt.pickRandom(0, 200), "", "", "", "", "");
+        t.setXY(num(rt.pickRandom(-220, 220, 80361965)), -350);
+        t.v.misc1 = rt.pickRandom(24, 9, 63584346);
+        p_FX_size_lr_all_none_rotation_color_bright_offset_x_y_cost_ghost(t, rt.pickRandom(85, 115, 46806727), "all", rt.pickRandom(-15, 15, 1271521330), rt.pickRandom(0, 200, 1254743711), "", "", "", "", "");
       case 22:
         t.setRotationStyle("all around");
         t.switchCostume("fireworkshot");
         t.moveSteps(t.v.misc1);
         t.v.misc1 = num(t.v.misc1) + -0.96;
         if (!lt(t.v.misc1, 2)) { f.pc = 23; continue; }
-        t.setSize(t.size + num(rt.pickRandom(0, 45)));
-        t.v.misc1 = rt.pickRandom(-15, 15);
+        t.setSize(t.size + num(rt.pickRandom(0, 45, 1204410854)));
+        t.v.misc1 = rt.pickRandom(-15, 15, 1187633235);
         t.switchCostume("fireworkboom");
-        if (rt.soundEffect(t, "PITCH", rt.pickRandom(-45, 23), false)) { f.pc = 24; return rt.suspend(th); }
+        if (rt.soundEffect(t, "PITCH", rt.pickRandom(-45, 23, 1422519901), false)) { f.pc = 24; return rt.suspend(th); }
       case 24:
         rt.startSound(t, "fired work");
         f.l[1] = Math.round(20);
@@ -2949,7 +2949,7 @@ export function build(rt: Runtime) {
       switch (f.pc) {
       case 0:
         if (!eq(t.v.misc1, "OSTblackwhite")) { f.pc = 1; continue; }
-        return rt.call(th, f, U_ing_nowarp, [("cc" + String(rt.pickRandom(1, 19)))], false, 2, 2, 2, 1);
+        return rt.call(th, f, U_ing_nowarp, [("cc" + String(rt.pickRandom(1, 19, 2076302589)))], false, 2, 2, 2, 1);
       case 2:
       case 1:
         return Ctl.End;
@@ -3367,7 +3367,7 @@ export function build(rt: Runtime) {
       case 3:
         if (rt.currentMSecs - f.l[0]! < f.l[1]!) return Ctl.Yield;
         addTo(G.l.Num_G_ParticlesActive, "1:Potion:0: : ");
-        if (!eq(rt.pickRandom(1, 2), 2)) { f.pc = 5; continue; }
+        if (!eq(rt.pickRandom(1, 2, 916874081), 2)) { f.pc = 5; continue; }
         return rt.call(th, f, U_potion_nowarp, [0.2, "0:zapFX1:0:"], false, 6, 6, 6, 3);
       case 6:
         f.pc = 4; continue;
@@ -4044,7 +4044,7 @@ export function build(rt: Runtime) {
         if (!eq(t.costumeName(), "littleguy")) { f.pc = 4; continue; }
       case 5:
         rt.broadcast("campaigninfo");
-        if (eq(rt.pickRandom(1, 8), 1)) {
+        if (eq(rt.pickRandom(1, 8, 2031780992), 1)) {
           rt.broadcast("menuleaf");
         }
         p_ui_layer_x_y_sz(t, "2", "0", (-50 + Math.abs(num((num(sin(num((rt.timer() * 400)))) * 10)))), 170);
@@ -4243,7 +4243,7 @@ export function build(rt: Runtime) {
     for (;;) {
       switch (f.pc) {
       case 0:
-        if (rt.soundEffect(t, "PITCH", rt.pickRandom(-15, 15), false)) { f.pc = 1; return rt.suspend(th); }
+        if (rt.soundEffect(t, "PITCH", rt.pickRandom(-15, 15, 1513431403), false)) { f.pc = 1; return rt.suspend(th); }
       case 1:
         rt.startSound(t, item(G.l.Num_MD_Announcer, f.a[0]));
         if (eq(f.a[1], 1)) {
@@ -4499,7 +4499,7 @@ export function build(rt: Runtime) {
         if (listContains(G.l.T_LO, 134)) {
           replaceItem(G.l.ram, 107, (num(item(G.l.ram, 107)) * 1.5));
         }
-        if (!eq(rt.pickRandom(1, 2), 1)) { f.pc = 3; continue; }
+        if (!eq(rt.pickRandom(1, 2, 1705767948), 1)) { f.pc = 3; continue; }
         return rt.call(th, f, U_Music_Play_track_Num_canc_type_warp, ["Elevator", "", ""], true, 4, 4, 4, 1);
       case 4:
         f.pc = 2; continue;
@@ -4628,7 +4628,7 @@ export function build(rt: Runtime) {
         rt.broadcast("FSS");
         rt.broadcast("clear bar");
         rt.switchBackdrop("elevator");
-        G.v.Num_seed = rt.pickRandom(1000, 9999);
+        G.v.Num_seed = rt.pickRandom(1000, 9999, 1825329852);
         G.v.Num_floor = "0";
         G.v.Random_Difficulty = "4";
         G.v.fish = "1";
@@ -5298,9 +5298,9 @@ export function build(rt: Runtime) {
 
   /** define check chance %s %s %s */
   function p_check_chance(t: T, a_Num: Value, a_1: Value, a_2: Value): void {
-    t.v.miscrand = rt.pickRandom(a_1, a_2);
-    while (!(!eq(item(G.l.Num_D_CardType, t.v.miscrand), a_Num) && lt(rt.pickRandom(1, 100), (num(item(t.l.percentages_cane, (indexOf(t.l.percentages_cane, item(G.l.Num_D_CRarity, t.v.miscrand)) + 1))) + 1)))) {
-      t.v.miscrand = rt.pickRandom(a_1, a_2);
+    t.v.miscrand = rt.pickRandom(a_1, a_2, 347499181);
+    while (!(!eq(item(G.l.Num_D_CardType, t.v.miscrand), a_Num) && lt(rt.pickRandom(1, 100, 1972385471), (num(item(t.l.percentages_cane, (indexOf(t.l.percentages_cane, item(G.l.Num_D_CRarity, t.v.miscrand)) + 1))) + 1)))) {
+      t.v.miscrand = rt.pickRandom(a_1, a_2, 280388705);
     }
   }
 
@@ -5328,7 +5328,7 @@ export function build(rt: Runtime) {
       if (eq(a_boss, "")) {
         p_add_money(t, (num(item(G.l.Num_D_CardReward, a_Num_Num)) - num((100 * num(item(G.l.T_C_Num, 25))))));
       }
-      if ((listContains(G.l.T_LO, 95) && eq(rt.pickRandom(1, 2), 1))) {
+      if ((listContains(G.l.T_LO, 95) && eq(rt.pickRandom(1, 2, 43010870), 1))) {
         return;
       }
       replaceItem(G.l.Num_T_Chal, a_Num_Num, (num(item(G.l.Num_D_CardLength, a_Num_Num)) - num(item(G.l.T_C_Num, 25))));
@@ -5345,7 +5345,7 @@ export function build(rt: Runtime) {
     p_check(t, ("c" + String(a_Num_Num)));
     p_check(t, (("c" + String(a_Num_Num)) + "b"));
     if (eq(a_Num_Num, 65)) {
-      if (eq(rt.pickRandom(1, 2), 1)) {
+      if (eq(rt.pickRandom(1, 2, 328083298), 1)) {
         G.v.money = (num(G.v.money) * 2);
       } else {
         G.v.money = Math.floor(num((num(G.v.money) / 2)));
@@ -5450,17 +5450,17 @@ export function build(rt: Runtime) {
     }
     if (eq(a_Num_Num, 87)) {
       while (!eq(item(G.l.Num_D_CardType, t.v.miscrand), 1)) {
-        t.v.miscrand = rt.pickRandom(1, G.v.Num_ofcards);
+        t.v.miscrand = rt.pickRandom(1, G.v.Num_ofcards, 2140014566);
       }
       replaceItem(G.l.Num_T_Shop, G.v.carselec, t.v.miscrand);
     }
     if (eq(a_Num_Num, 100)) {
-      t.v.miscrand = item(t.l.couponslegendary, rt.pickRandom(1, t.l.couponslegendary.length));
+      t.v.miscrand = item(t.l.couponslegendary, rt.pickRandom(1, t.l.couponslegendary.length, 399296101));
       replaceItem(G.l.Num_T_Shop, G.v.carselec, t.v.miscrand);
     }
     if (eq(a_Num_Num, 105)) {
       for (let i12 = 2; i12-- > 0; ) {
-        replaceItem(G.l.ram, 109, rt.pickRandom(1, 30));
+        replaceItem(G.l.ram, 109, rt.pickRandom(1, 30, 1938536043));
         p_reroll_shop(t);
       }
     }
@@ -5547,22 +5547,22 @@ export function build(rt: Runtime) {
   function p_ggen(t: T): void {
     deleteAll(G.l.cr);
     for (let i15 = 3; i15-- > 0; ) {
-      if (eq(rt.pickRandom(1, 5), 1)) {
-        addTo(G.l.cr, rt.pickRandom(25, 30));
+      if (eq(rt.pickRandom(1, 5, 161734131), 1)) {
+        addTo(G.l.cr, rt.pickRandom(25, 30, 245622226));
       } else {
-        addTo(G.l.cr, rt.pickRandom(1, 19));
+        addTo(G.l.cr, rt.pickRandom(1, 19, 262399845));
       }
     }
     for (let i16 = 3; i16-- > 0; ) {
-      if (eq(rt.pickRandom(1, 2), 1)) {
+      if (eq(rt.pickRandom(1, 2, 228844607), 1)) {
         addTo(G.l.cr, "1");
       } else {
-        addTo(G.l.cr, rt.pickRandom(2, 4));
+        addTo(G.l.cr, rt.pickRandom(2, 4, 581174606));
       }
     }
     for (let i17 = 3; i17-- > 0; ) {
-      if (eq(rt.pickRandom(0, (26 - num(G.v.Random_Difficulty))), 0)) {
-        addTo(G.l.cr, item(G.l.allowed_challenges, rt.pickRandom(1, 8)));
+      if (eq(rt.pickRandom(0, (26 - num(G.v.Random_Difficulty)), 584541458), 0)) {
+        addTo(G.l.cr, item(G.l.allowed_challenges, rt.pickRandom(1, 8, 564396987)));
       } else {
         addTo(G.l.cr, "0");
       }
@@ -5900,7 +5900,7 @@ export function build(rt: Runtime) {
     if (eq(item(t.l.Local_Return2, 2), "d")) {
       G.v.stage = item(G.l.Num_MD_HomeStage, item(t.l.Local_Return2, 1));
     }
-    replaceItem(G.l.P_Hat, 2, rt.pickRandom(0, G.v.Num_ofhats));
+    replaceItem(G.l.P_Hat, 2, rt.pickRandom(0, G.v.Num_ofhats, 1008596496));
     replaceItem(G.l.Num_G_GameData, 1, item(t.l.Local_Return2, 4));
     replaceItem(G.l.Num_G_GameData, 2, item(t.l.Local_Return2, 5));
     replaceItem(G.l.Num_G_GameData, 3, "0");
@@ -6006,7 +6006,7 @@ export function build(rt: Runtime) {
 
   /** define find cards */
   function p_find_cards(t: T): void {
-    replaceItem(G.l.ram, 109, rt.pickRandom(1, 30));
+    replaceItem(G.l.ram, 109, rt.pickRandom(1, 30, 145500965));
     replaceItem(G.l.ram, 61, "0");
     replaceItem(G.l.ram, 62, "0");
     replaceItem(G.l.ram, 64, "0");
@@ -6037,7 +6037,7 @@ export function build(rt: Runtime) {
     }
     addTo(G.l.Num_T_BossRan, "4");
     for (let i35 = 4; i35-- > 0; ) {
-      addTo(G.l.Num_T_BossRan, item(t.l.z_allowedboss, rt.pickRandom(1, t.l.z_allowedboss.length)));
+      addTo(G.l.Num_T_BossRan, item(t.l.z_allowedboss, rt.pickRandom(1, t.l.z_allowedboss.length, 855837408)));
     }
     deleteAll(G.l.T_LO);
     for (let i36 = 4; i36-- > 0; ) {
@@ -6180,7 +6180,7 @@ export function build(rt: Runtime) {
     }
     if (contains(a_cond, "dir")) {
       if (contains(a_cond, "range")) {
-        t.setDirection(num(rt.pickRandom(a_style, a_s2)));
+        t.setDirection(num(rt.pickRandom(a_style, a_s2, 179575896)));
       } else {
         t.setDirection(num(a_style));
       }
@@ -6220,7 +6220,7 @@ export function build(rt: Runtime) {
       t.switchCostume(a_style);
     }
     if (contains(a_cond, "rbroadcast")) {
-      if (eq(rt.pickRandom(item(t.l.Local_Return2, 3), item(t.l.Local_Return2, 4)), item(t.l.Local_Return2, 3))) {
+      if (eq(rt.pickRandom(item(t.l.Local_Return2, 3), item(t.l.Local_Return2, 4), 548683514), item(t.l.Local_Return2, 3))) {
         rt.broadcast(String(item(t.l.Local_Return2, 2)));
       }
     }
@@ -6234,7 +6234,7 @@ export function build(rt: Runtime) {
         p_stat_change_step(t, item(t.l.Local_Return2, 2), item(t.l.Local_Return2, 3));
       }
       if (eq(item(t.l.Local_Return2, 1), "money")) {
-        p_add_money(t, rt.pickRandom(item(t.l.Local_Return2, 2), item(t.l.Local_Return2, 3)));
+        p_add_money(t, rt.pickRandom(item(t.l.Local_Return2, 2), item(t.l.Local_Return2, 3), 1405129142));
       }
     }
   }
@@ -6308,20 +6308,20 @@ export function build(rt: Runtime) {
     replaceItem(G.l.Num_G_GameData, 1, item(G.l.cr, (3 + num(a_Num))));
     replaceItem(G.l.Num_G_GameData, 2, (1 + Math.floor(num((num((num(G.v.Num_floor) + num(item(G.l.ram, 60)))) / 9)))));
     replaceItem(G.l.Num_G_GameData, 3, "0");
-    replaceItem(G.l.P_Hat, 2, rt.pickRandom(0, G.v.Num_ofhats));
+    replaceItem(G.l.P_Hat, 2, rt.pickRandom(0, G.v.Num_ofhats, 1669947044));
     G.v.Gen_crowd = "1";
-    G.v.platforms_on = rt.pickRandom(1, 0);
-    G.v.stage = rt.pickRandom(1, (num(G.v.Num_stages) - 1));
+    G.v.platforms_on = rt.pickRandom(1, 0, 1720279901);
+    G.v.stage = rt.pickRandom(1, (num(G.v.Num_stages) - 1), 1825886585);
     p_ttww(t);
     if (gt(item(G.l.Num_G_GameData, 2), 1)) {
       deleteAll(G.l.Num_G_P2Selection);
       for (let i41 = Math.round(num((num(item(G.l.Num_G_GameData, 2)) - 1))); i41-- > 0; ) {
-        addTo(G.l.Num_G_P2Selection, rt.pickRandom(1, 19));
+        addTo(G.l.Num_G_P2Selection, rt.pickRandom(1, 19, 1518948473));
       }
       addTo(G.l.Num_G_P2Selection, item(G.l.Num_T_MatchTypes, 2));
     }
-    G.v.StageType = rt.pickRandom(1, 2);
-    G.v.GlobalMode = rt.pickRandom(1, 3);
+    G.v.StageType = rt.pickRandom(1, 2, 1367949902);
+    G.v.GlobalMode = rt.pickRandom(1, 3, 1216951331);
     rt.broadcast("info elevator");
   }
 

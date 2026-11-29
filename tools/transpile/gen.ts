@@ -199,6 +199,13 @@ function str(e: C): string {
   return `String(${e.c})`;
 }
 
+/** A stable 31-bit id for a `pick random` block, from its sprite and block id. */
+function siteId(key: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 0x01000193);
+  return (h >>> 0) & 0x7fffffff;
+}
+
 // ------------------------------------------------------------------ idioms
 
 const sameRef = (a: StoreRef, b: StoreRef): boolean => a.scope === b.scope && a.id === b.id && a.list === b.list;
@@ -412,7 +419,7 @@ export class SpriteGen {
       case 'operator_random': {
         const [A, B] = bin('FROM', 'TO');
         this.checkOrder(e, ['FROM', 'TO']);
-        return { c: `rt.pickRandom(${A.c}, ${B.c})`, t: 'num', pure: false };
+        return { c: `rt.pickRandom(${A.c}, ${B.c}, ${siteId(`${this.t.name}/${e.id}`)})`, t: 'num', pure: false };
       }
       case 'operator_equals': case 'operator_lt': case 'operator_gt': {
         const [A, B] = bin('OPERAND1', 'OPERAND2');

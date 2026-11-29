@@ -2406,12 +2406,12 @@ export function build(rt: Runtime) {
       addTo(G.l.Num_L_Tracklist, item(G.l.Num_D_StageTracks, G.v.miscbackdrop));
       G.v.miscbackdrop = num(G.v.miscbackdrop) + 1;
     }
-    G.v.musicrtrack = item(G.l.Num_L_Tracklist, rt.pickRandom(1, G.l.Num_L_Tracklist.length));
+    G.v.musicrtrack = item(G.l.Num_L_Tracklist, rt.pickRandom(1, G.l.Num_L_Tracklist.length, 1536625287));
     if (eq(item(G.l.ram, 7), "special")) {
       G.v.musicrtrack = 13;
     }
     if (eq(G.v.rampage, 1)) {
-      G.v.musicrtrack = item(G.l.z_nameoframpagesongs, rt.pickRandom(1, 3));
+      G.v.musicrtrack = item(G.l.z_nameoframpagesongs, rt.pickRandom(1, 3, 737550467));
     }
     if (listContains(G.l.Num_G_ModifierAll, "mus")) {
       G.v.musicrtrack = item(G.l.Num_G_ModifierAll, (indexOf(G.l.Num_G_ModifierAll, "mus") + 1));
@@ -2420,7 +2420,7 @@ export function build(rt: Runtime) {
       G.v.musicrtrack = item(G.l.Num_D_CustomSongs, item(G.l.ram, 76));
     }
     G.v.BPM = item(G.l.Num_D_SongBPMs, (indexOf(G.l.Num_D_SongBPMs, G.v.musicrtrack) + 1));
-    if (((listContains(G.l.Num_D_StageRain, a_stage) || eq(rt.pickRandom(1, 15), 15)) && !listContains(G.l.Num_D_RainBlackList, a_stage))) {
+    if (((listContains(G.l.Num_D_StageRain, a_stage) || eq(rt.pickRandom(1, 15, 854993800), 15)) && !listContains(G.l.Num_D_RainBlackList, a_stage))) {
       G.v.rain = "1";
       if ((!listContains(G.l.Num_D_StageRain, G.v.stage) && !gt(item(G.l.ram, 76), 1))) {
         G.v.musicrtrack = "Miku & Mona";
@@ -2519,17 +2519,17 @@ export function build(rt: Runtime) {
   /** define timers */
   function p_timers(t: T): void {
     G.v.bleedtime = num(G.v.bleedtime) + 1;
-    if ((listContains(G.l.Num_G_P2Mod, "randomfish") && eq(rt.pickRandom(1, 400), 1))) {
+    if ((listContains(G.l.Num_G_P2Mod, "randomfish") && eq(rt.pickRandom(1, 400, 301332373), 1))) {
       replaceItem(G.l.Num_G_Fish_Num, 2, "3");
     }
-    if ((listContains(G.l.Num_G_P1Mod, 10) && eq(rt.pickRandom(1, 120), 1))) {
+    if ((listContains(G.l.Num_G_P1Mod, 10) && eq(rt.pickRandom(1, 120, 418775706), 1))) {
       rt.broadcast("instantstun1");
     }
-    if ((listContains(G.l.Num_G_P2Mod, 10) && eq(rt.pickRandom(1, 120), 1))) {
+    if ((listContains(G.l.Num_G_P2Mod, 10) && eq(rt.pickRandom(1, 120, 401998087), 1))) {
       rt.broadcast("instantstun2");
     }
     if (eq(mod(num(G.v.bleedtime), 16), 0)) {
-      if (eq(rt.pickRandom(1, 5), 1)) {
+      if (eq(rt.pickRandom(1, 5, 368442849), 1)) {
         if ((eq(item(G.l.P_Char, 1), 5) && gt(G.v.gimmick1, 0))) {
           G.v.gimmick1 = num(G.v.gimmick1) + -1;
         }
@@ -2640,7 +2640,7 @@ export function build(rt: Runtime) {
 
   /** define guy %s %s %b %s */
   function p_guy(t: T, a_1: Value, a_2: Value, a_bool: Value, a_broadcast: Value): void {
-    if ((bool(a_bool) && eq(rt.pickRandom(a_1, a_2), a_1))) {
+    if ((bool(a_bool) && eq(rt.pickRandom(a_1, a_2, 1916231281), a_1))) {
       rt.broadcast(String(a_broadcast));
     }
   }

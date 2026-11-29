@@ -699,7 +699,7 @@ export function build(rt: Runtime) {
           t.hide();
         }
         if (contains(t.costumeName(), "bubble")) {
-          p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, rt.pickRandom(80, 150), "none", rt.pickRandom(1, 300), rt.pickRandom(1, 300), "", "0", "0", "bubble", 10, "3");
+          p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, rt.pickRandom(80, 150, 146381705), "none", rt.pickRandom(1, 300, 2109311544), rt.pickRandom(1, 300, 62493610), "", "0", "0", "bubble", 10, "3");
           rt.goTo(t, "_random_");
         }
         if (!contains(t.costumeName(), "coinflip1")) { f.pc = 96; continue; }
@@ -719,7 +719,7 @@ export function build(rt: Runtime) {
         t.v.timer = num(t.v.timer) + 0.5;
         f.pc = 97; return Ctl.Yield;
       case 98:
-        if (eq(rt.pickRandom(1, 2), 1)) {
+        if (eq(rt.pickRandom(1, 2, 1337688165), 1)) {
           t.switchCostume("coinflip5");
           replaceItem(G.l.P_HP, 2, (num(item(G.l.P_HP, 2)) / 2));
         } else {
@@ -741,10 +741,10 @@ export function build(rt: Runtime) {
         rt.deleteThisClone(t);
       case 96:
         if (!contains(t.costumeName(), "modifieralert")) { f.pc = 102; continue; }
-        t.v.misc2 = rt.pickRandom(1, 33);
+        t.v.misc2 = rt.pickRandom(1, 33, 1421576260);
       case 103:
         if (listContains(G.l.allowed, t.v.misc2)) { f.pc = 104; continue; }
-        t.v.misc2 = rt.pickRandom(1, 33);
+        t.v.misc2 = rt.pickRandom(1, 33, 1388021022);
         f.pc = 103; return Ctl.Yield;
       case 104:
         rt.startSound(t, "vtv");
@@ -934,13 +934,13 @@ export function build(rt: Runtime) {
         f.pc = 5; return Ctl.Yield;
       case 6:
         replaceItem(G.l.ram, 3, (num(item(G.l.ram, 3)) + 1));
-        t.v.misc = rt.pickRandom(1, 33);
+        t.v.misc = rt.pickRandom(1, 33, 1858088544);
       case 9:
         if ((!listContains(G.l.Num_G_ModifierAll, t.v.misc) && (!listContains(G.l.Num_G_P2Selection, t.v.misc) && !listContains(G.l.Num_G_P1Mod, t.v.misc)))) { f.pc = 10; continue; }
-        t.v.misc = rt.pickRandom(1, 33);
+        t.v.misc = rt.pickRandom(1, 33, 180378228);
         f.pc = 9; return Ctl.Yield;
       case 10:
-        t.v.misc4 = rt.pickRandom(1, 4);
+        t.v.misc4 = rt.pickRandom(1, 4, 197155847);
         t.switchCostume(("slot" + String(t.v.misc)));
         if ((gt(t.v.misc4, 2) || listContains(G.l.Num_D_ModifiersNotSpecific, t.v.misc))) {
           addTo(G.l.Num_G_ParticlesActive, "1:gain1:0: : ");
@@ -1070,7 +1070,7 @@ export function build(rt: Runtime) {
         if (!listContains(G.l.Num_G_ModifierAll, "freeze")) { f.pc = 2; continue; }
         replaceItem(G.l.ram, 4, G.v.VolumeMusic);
         G.v.VolumeMusic = "0";
-        f.l[0] = Math.round(num(rt.pickRandom(60, 160)));
+        f.l[0] = Math.round(num(rt.pickRandom(60, 160, 1858235639)));
       case 3:
         f.l[0] = f.l[0]! - 1;
         if (!(f.l[0]! >= 0)) { f.pc = 4; continue; }
@@ -1081,7 +1081,7 @@ export function build(rt: Runtime) {
         rt.broadcast("matchpoint");
         G.v.VolumeMusic = item(G.l.ram, 4);
         replaceItem(G.l.P_Hitstun, 3, "0");
-        f.l[1] = rt.currentMSecs; f.l[2] = Math.max(0, 1000 * num(rt.pickRandom(0.1, 0.5)));
+        f.l[1] = rt.currentMSecs; f.l[2] = Math.max(0, 1000 * num(rt.pickRandom(0.1, 0.5, 1791125163)));
         rt.requestRedraw(); f.pc = 5; return Ctl.Yield;
       case 5:
         if (rt.currentMSecs - f.l[1]! < f.l[2]!) return Ctl.Yield;
@@ -1363,7 +1363,7 @@ export function build(rt: Runtime) {
       if (eq(t.v.assigned, 2)) {
         t.setXY(200, t.y);
       }
-      if ((contains(item(G.l.P_StatusEffects, t.v.assigned), "Brittle") && eq(rt.pickRandom(1, 13), 1))) {
+      if ((contains(item(G.l.P_StatusEffects, t.v.assigned), "Brittle") && eq(rt.pickRandom(1, 13, 315092049), 1))) {
         addTo(G.l.Num_G_ParticlesActive, (String(t.v.assigned) + ":coldFX:0: : "));
       }
       if ((contains(item(G.l.P_StatusEffects, t.v.assigned), "Lucky") && eq(mod(num(item(G.l.P_StatusEffects, (num(t.v.assigned) + 2))), 2), 1))) {
@@ -1393,9 +1393,9 @@ export function build(rt: Runtime) {
         if (gt(item(G.l.Num_T_Chal, 86), 0)) {
           p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, 100, "lr", 90, "", "", -155, -115, "streamer_dad", "", "3");
         } else {
-          p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, 100, "lr", 90, "", "", -155, -115, ("streamer_idle" + String(rt.pickRandom(1, 0))), "", "3");
-          if (eq(rt.pickRandom(1, 120), 1)) {
-            t.v.misc2 = rt.pickRandom(1, 5);
+          p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, 100, "lr", 90, "", "", -155, -115, ("streamer_idle" + String(rt.pickRandom(1, 0, 1458677092))), "", "3");
+          if (eq(rt.pickRandom(1, 120, 1475454711), 1)) {
+            t.v.misc2 = rt.pickRandom(1, 5, 1492232330);
             rt.startSound(t, ("stream" + String(t.v.misc2)));
           }
         }
@@ -1405,7 +1405,7 @@ export function build(rt: Runtime) {
         } else {
           p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, 100, "lr", 90, "", "", -155, -115, item(t.l.streamerstates, t.v.misc2), "", "3");
         }
-        if (eq(rt.pickRandom(1, 60), 1)) {
+        if (eq(rt.pickRandom(1, 60, 1341233759), 1)) {
           t.v.misc2 = "0";
         }
       }
@@ -1416,13 +1416,13 @@ export function build(rt: Runtime) {
     }
     if (contains(t.costumeName(), "dad_")) {
       if (eq(t.v.misc4, 0)) {
-        p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, 115, "lr", 90, "", "", 155, -100, ("dad_idle" + String(rt.pickRandom(1, 0))), "", "3");
-        t.v.misc2 = num(t.v.misc2) + num(rt.pickRandom(0, 2));
+        p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, 115, "lr", 90, "", "", 155, -100, ("dad_idle" + String(rt.pickRandom(1, 0, 1693563758))), "", "3");
+        t.v.misc2 = num(t.v.misc2) + num(rt.pickRandom(0, 2, 1710341377));
         if (gt(t.v.misc2, 400)) {
           t.v.misc4 = "1";
         }
       } else {
-        t.v.misc2 = num(t.v.misc2) + num(rt.pickRandom(-1, -5));
+        t.v.misc2 = num(t.v.misc2) + num(rt.pickRandom(-1, -5, 1760674234));
         if (lt(t.v.misc2, 300)) {
           p_UI_size_lr_all_none_rotation_color_bright_x_y_cost_ghost_layer(t, 115, "lr", 90, "", "", 155, -100, "dad_stare", "", "3");
           p_instadad(t, "1");
@@ -1439,7 +1439,7 @@ export function build(rt: Runtime) {
       t.moveSteps(4);
       if (rt.touching(t, "_edge_")) {
         rt.ifOnEdgeBounce(t);
-        t.setEffect("color", rt.pickRandom(0, 200));
+        t.setEffect("color", rt.pickRandom(0, 200, 2012338519));
       }
       t.goToFrontBack("front");
     }
@@ -1463,8 +1463,8 @@ export function build(rt: Runtime) {
         t.setDirection(-90);
       }
       if (bool(item(G.l.P_Hitstun, t.v.assigned))) {
-        t.setXY(t.x + num(rt.pickRandom(-2, 2)), t.y);
-        t.setXY(t.x, t.y + num(rt.pickRandom(-2, 2)));
+        t.setXY(t.x + num(rt.pickRandom(-2, 2, 150074394)), t.y);
+        t.setXY(t.x, t.y + num(rt.pickRandom(-2, 2, 166852013)));
         t.switchCostume((("Stock" + String(item(G.l.P_Char, t.v.assigned))) + "h"));
       }
     }

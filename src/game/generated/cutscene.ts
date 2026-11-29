@@ -540,8 +540,8 @@ export function build(rt: Runtime) {
         if (rt.currentMSecs - f.l[2]! < f.l[3]!) return Ctl.Yield;
         G.v.temptype = "super13";
         rt.broadcast(("hitFX" + String((3 - num(G.v.Cutscene_Num)))));
-        replaceItem(G.l.P_Pos, (num((num((3 - num(G.v.Cutscene_Num))) * 2)) - 1), (num(item(G.l.P_Pos, (num((num((3 - num(G.v.Cutscene_Num))) * 2)) - 1))) + num(rt.pickRandom(15, -15))));
-        replaceItem(G.l.P_Pos, (num((3 - num(G.v.Cutscene_Num))) * 2), (num(item(G.l.P_Pos, (num((3 - num(G.v.Cutscene_Num))) * 2))) + num(rt.pickRandom(15, -14))));
+        replaceItem(G.l.P_Pos, (num((num((3 - num(G.v.Cutscene_Num))) * 2)) - 1), (num(item(G.l.P_Pos, (num((num((3 - num(G.v.Cutscene_Num))) * 2)) - 1))) + num(rt.pickRandom(15, -15, 546690584))));
+        replaceItem(G.l.P_Pos, (num((3 - num(G.v.Cutscene_Num))) * 2), (num(item(G.l.P_Pos, (num((3 - num(G.v.Cutscene_Num))) * 2))) + num(rt.pickRandom(15, -14, 496357727))));
         f.pc = 3; return Ctl.Yield;
       case 4:
       case 2:

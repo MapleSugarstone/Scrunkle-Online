@@ -682,7 +682,7 @@ export function build(rt: Runtime) {
         rt.requestRedraw(); f.pc = 3; return Ctl.Yield;
       case 3:
         if (rt.currentMSecs - f.l[0]! < f.l[1]!) return Ctl.Yield;
-        G.v.text_break = item(G.l.Num_D_Txt_TowerInteractions, (num((num(G.v.tory_Progress) * 2)) - num(rt.pickRandom(1, 0))));
+        G.v.text_break = item(G.l.Num_D_Txt_TowerInteractions, (num((num(G.v.tory_Progress) * 2)) - num(rt.pickRandom(1, 0, 1164270334))));
         f.w = rt.broadcastStart("passy") ?? undefined; if (!f.w) { f.pc = 5; continue; }
       case 4:
         { const c = rt.broadcastWait(f.w!); if (c !== null) { f.pc = 4; return c; } f.w = undefined; }
@@ -747,7 +747,7 @@ export function build(rt: Runtime) {
       replaceItem(G.l.P_Char, 1, "1");
       replaceItem(G.l.P_Char, 2, "2");
       G.v.platforms_on = "0";
-      G.v.stage = item(t.l.tutor_stages, rt.pickRandom(1, 4));
+      G.v.stage = item(t.l.tutor_stages, rt.pickRandom(1, 4, 1436110737));
       G.v.Gen_crowd = "0";
       G.v.CPULEVEL = "0";
       G.v.AIon = "0";
@@ -1032,9 +1032,9 @@ export function build(rt: Runtime) {
       case 4:
         if (rt.currentMSecs - f.l[4]! < f.l[5]!) return Ctl.Yield;
         if (eq(G.v.Num_storybattle, 4)) {
-          p_text(t, ("distance:" + String(Math.floor(num(G.v.space)))), 30, -19, 100, 230, rt.pickRandom(1, 20));
+          p_text(t, ("distance:" + String(Math.floor(num(G.v.space)))), 30, -19, 100, 230, rt.pickRandom(1, 20, 1468827332));
         } else {
-          p_text(t, item(G.l.Num_MD_WinQuotes, (num((num(item(G.l.P_Char, G.v.winner)) * 2)) - num(rt.pickRandom(1, 0)))), 30, -19, 100, 230, rt.pickRandom(1, 20));
+          p_text(t, item(G.l.Num_MD_WinQuotes, (num((num(item(G.l.P_Char, G.v.winner)) * 2)) - num(rt.pickRandom(1, 0, 1452049713)))), 30, -19, 100, 230, rt.pickRandom(1, 20, 1435272094));
         }
         rt.startSound(t, "MenuClose");
       case 1:
@@ -1159,8 +1159,8 @@ export function build(rt: Runtime) {
         t.switchCostume(("char" + String(item(G.l.P_Char, 1))));
         t.switchCostume((("char" + String(item(G.l.P_Char, 1))) + String(t.v.misc2)));
         t.changeEffect("ghost", -10);
-        if (eq(rt.pickRandom(1, 90), 1)) {
-          t.v.misc2 = item(t.l.phase, rt.pickRandom(1, 4));
+        if (eq(rt.pickRandom(1, 90, 2057868378), 1)) {
+          t.v.misc2 = item(t.l.phase, rt.pickRandom(1, 4, 2041090759));
         }
         f.pc = 2; return Ctl.Yield;
       case 1:

@@ -115,6 +115,8 @@ export class RollbackSession {
     this.transport = o.transport;
     this.now = o.now ?? (() => performance.now());
     this.rt.io.netMode = true;
+    // Every peer starts from the same state, so the generator's state is a seed they share.
+    this.rt.keyedSeed = this.rt.rng.state;
     for (const s of this.seats) {
       const m = new Map<number, PlayerInput>();
       // The first `delay` frames have no one's input yet.

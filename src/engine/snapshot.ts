@@ -59,6 +59,8 @@ export interface Snapshot {
   nextThreadId: number;
   rngState: number;
   rngCalls: number;
+  /** Present only online, so hashes of offline states and older replays stay the same. */
+  keyedSeed?: number;
   answer: string;
   questions: { text: string; thread: number; target: number }[];
   penCmds: PenCmd[];
@@ -114,6 +116,7 @@ export function saveSnapshot(rt: Runtime): Snapshot {
     nextThreadId: rt.nextThreadId,
     rngState: rt.rng.state,
     rngCalls: rt.rng.calls,
+    ...(rt.keyedSeed !== null ? { keyedSeed: rt.keyedSeed } : {}),
     answer: rt.answer,
     questions: rt.questions.map((q) => ({ text: q.text, thread: live(rt, q.thread) ? q.thread.id : -1, target: q.target.id })),
     penCmds: rt.pen.cmds,
@@ -191,6 +194,7 @@ export function loadSnapshot(rt: Runtime, s: Snapshot): void {
   rt.nextThreadId = s.nextThreadId;
   rt.rng.state = s.rngState;
   rt.rng.calls = s.rngCalls;
+  rt.keyedSeed = s.keyedSeed ?? null;
   rt.answer = s.answer;
   rt.penCreated = s.penCreated;
   rt.monitorVisible = { ...s.monitorVisible };

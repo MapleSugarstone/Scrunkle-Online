@@ -506,7 +506,7 @@ export function build(rt: Runtime) {
         }
         p_detectinput(t, t.v.p, item(G.l.P_States, t.v.p), item(G.l.P_Char, t.v.p));
         p_hp_lock(t, "");
-        if (eq(rt.pickRandom(1, 30), 1)) {
+        if (eq(rt.pickRandom(1, 30, 1549816325), 1)) {
           if (eq(item(G.l.P_StatusEffects, t.v.p), "Sleepy")) {
             p_sleep(t, t.v.p);
             replaceItem(G.l.P_StatusEffects, (2 + num(t.v.p)), "5");
@@ -654,7 +654,7 @@ export function build(rt: Runtime) {
           rt.startSound(t, "knife");
         }
         if (!contains(t.v.hitboxID, "XSlash")) { f.pc = 16; continue; }
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 100, "0", "all", rt.pickRandom(-100, 100), rt.pickRandom(-100, 100), "", "", "", "");
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 100, "0", "all", rt.pickRandom(-100, 100, 692782317), rt.pickRandom(-100, 100, 642449460), "", "", "", "");
         t.setRotationStyle("all around");
         t.pointTowards("_random_");
         t.hide();
@@ -714,7 +714,7 @@ export function build(rt: Runtime) {
       case 16:
         if (!contains(t.v.hitboxID, "finalcar")) { f.pc = 23; continue; }
         p_List_Input_Key(t, item(G.l.Num_MD_ProjData, 24), ":");
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(60, 120), "", "", "", "", rt.pickRandom(8, 16), "", "", "");
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(60, 120, 2017323991), "", "", "", "", rt.pickRandom(8, 16, 2000546372), "", "", "");
         t.hide();
         if (gt(t.xPosition(), 0)) {
           t.setXY(300, t.y);
@@ -734,8 +734,8 @@ export function build(rt: Runtime) {
         t.v.Timer = num(t.v.Timer) + 1;
         p_projectile_engine_x_y_collisions_pierce_reflect_1_2_physics_rotate_damage_timer_kill_incapacitate_lol(t, "", "", "", "1", "1", t.v.p, "", "", "DM", "0", 6000, "", "");
         p__2cycle(t, "finalcar", "3", "", t.v.misc1);
-        if ((eq(rt.pickRandom(1, 10), 1) && eq(t.v.Num_s, 1))) {
-          t.v.Num_y = rt.pickRandom(6, 12);
+        if ((eq(rt.pickRandom(1, 10, 37616533), 1) && eq(t.v.Num_s, 1))) {
+          t.v.Num_y = rt.pickRandom(6, 12, 20838914);
         }
         if ((rt.touching(t, "_edge_") || rt.touching(t, "Border"))) {
           t.changeEffect("ghost", 10);
@@ -747,9 +747,9 @@ export function build(rt: Runtime) {
         f.pc = 24; return Ctl.Yield;
       case 23:
         if (!listContains(t.l.boingy, t.v.hitboxID)) { f.pc = 26; continue; }
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 90, (90 * num(t.v.misc1)), "all", 42, "", rt.pickRandom(-0.4, 0.4), "", "", "SM10");
-        t.setDirection(t.direction + num((num(rt.pickRandom(-12, -80)) * num(t.v.misc1))));
-        t.v.Timer = rt.pickRandom(7, 16);
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 90, (90 * num(t.v.misc1)), "all", 42, "", rt.pickRandom(-0.4, 0.4, 1279108755), "", "", "SM10");
+        t.setDirection(t.direction + num((num(rt.pickRandom(-12, -80, 1262331136)) * num(t.v.misc1))));
+        t.v.Timer = rt.pickRandom(7, 16, 1379774469);
         t.setRotationStyle("all around");
       case 27:
         return rt.call(th, f, U_PauseCheck_nowarp, [], false, 29, 29, 29, 2);
@@ -776,7 +776,7 @@ export function build(rt: Runtime) {
         p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, (90 * num(t.v.misc1)), "all", 41, "", "", "", "", "");
         t.hide();
         t.moveSteps(35);
-        t.setDirection(t.direction + num(rt.pickRandom(-9, 9)));
+        t.setDirection(t.direction + num(rt.pickRandom(-9, 9, 1564328278)));
       case 31:
         t.show();
         t.clearEffects();
@@ -796,7 +796,7 @@ export function build(rt: Runtime) {
         p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, (90 * num(t.v.misc1)), "all", 38, "", "", (4 * num((num(item(G.l.G_BP, (num((num(t.v.p) * 8)) - 7))) - num(item(G.l.G_BP, (num((num(t.v.p) * 8)) - 6)))))), t.v.p, "");
         p_List_Input_Key(t, item(G.l.Num_MD_ProjData, 47), ":");
         p_play_SFX_Volume_Bias(t, "DELI2", 100);
-        t.setDirection(t.direction + num(rt.pickRandom(-5, 5)));
+        t.setDirection(t.direction + num(rt.pickRandom(-5, 5, 826164626)));
       case 34:
         return rt.call(th, f, U_PauseCheck_nowarp, [], false, 36, 36, 36, 2);
       case 36:
@@ -836,7 +836,7 @@ export function build(rt: Runtime) {
         p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, (90 * num(t.v.misc1)), "", 40, "", "", "", "", "");
         p_play_SFX_Volume_Bias(t, "DELI2", 100);
         t.moveSteps(110);
-        t.setDirection(t.direction + num(rt.pickRandom(-5, 5)));
+        t.setDirection(t.direction + num(rt.pickRandom(-5, 5, 171690390)));
       case 38:
         t.show();
         t.clearEffects();
@@ -860,7 +860,7 @@ export function build(rt: Runtime) {
       case 40:
         if (!eq(t.v.ifcase, 1)) { f.pc = 40; return Ctl.Yield; }
         p_Projectile_Amt_Change(t, t.v.p, "-");
-        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3, 356244199))));
         t.switchCostume("explode1");
         f.l[8] = Math.round(3);
       case 41:
@@ -910,7 +910,7 @@ export function build(rt: Runtime) {
         if (eq(t.v.hitboxID, "SN21")) {
           p_goTo_P(t, t.v.p);
           p_List_Input_Key(t, item(G.l.Num_MD_ProjData, 63), ":");
-          p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 135, (90 * num(t.v.misc1)), "all", "34", "", "6", rt.pickRandom(14, 17), "0", "");
+          p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 135, (90 * num(t.v.misc1)), "all", "34", "", "6", rt.pickRandom(14, 17, 926683245), "0", "");
           p_maxcount_d_Plus(t, "0", "2", "");
           rt.startSound(t, "AM15");
         }
@@ -974,8 +974,8 @@ export function build(rt: Runtime) {
       case 61:
         if (!eq(t.v.hitboxID, "rampageAI")) { f.pc = 67; continue; }
         t.setXY(0, 0);
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, 90, "", 200, rt.pickRandom(-230, 230), rt.pickRandom(6, 10), "", G.v.Num_ofAI, "");
-        t.v.catHP = rt.pickRandom(1, 8);
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, 90, "", 200, rt.pickRandom(-230, 230, 54247057), rt.pickRandom(6, 10, 71024676), "", G.v.Num_ofAI, "");
+        t.v.catHP = rt.pickRandom(1, 8, 87802295);
         G.v.Num_ofAI = num(G.v.Num_ofAI) + 1;
         t.v.catAI = "0";
         t.v.catIframes = "0";
@@ -991,11 +991,11 @@ export function build(rt: Runtime) {
               t.v.Num_x = t.v.misc1;
             }
           }
-          if (eq(rt.pickRandom(1, 7), 1)) {
+          if (eq(rt.pickRandom(1, 7, 2135061514), 1)) {
             t.v.thinking = mod(num((num(t.v.thinking) + 1)), 2);
           }
           if ((gt(item(t.l.tempcat, 4), (t.yPosition() + 46)) && eq(t.v.Num_s, 1))) {
-            t.v.Num_y = rt.pickRandom(9, 23);
+            t.v.Num_y = rt.pickRandom(9, 23, 1984062943);
           }
         }
         p_rs(t);
@@ -1014,8 +1014,8 @@ export function build(rt: Runtime) {
           deleteOf(G.l.guys, 1);
           rt.deleteThisClone(t);
         }
-        if ((eq(rt.pickRandom(1, (14 - num(G.v.CPULEVEL))), 1) && lt(Math.abs(num((num(item(t.l.tempcat, 3)) - t.xPosition()))), 50))) {
-          t.v.catAI = rt.pickRandom(7, 13);
+        if ((eq(rt.pickRandom(1, (14 - num(G.v.CPULEVEL)), 82468454), 1) && lt(Math.abs(num((num(item(t.l.tempcat, 3)) - t.xPosition()))), 50))) {
+          t.v.catAI = rt.pickRandom(7, 13, 256019770);
         }
         t.v.catAI = num(t.v.catAI) + -1;
         t.v.catIframes = num(t.v.catIframes) + -1;
@@ -1025,7 +1025,7 @@ export function build(rt: Runtime) {
         if ((lt(t.v.catAI, 9) && eq(String(t.v.rampage_state).length, 2))) {
           if (bool(item(t.l.touching_enemy, 1))) {
             if (eq(t.v.catprotect, 0)) {
-              p_powie_d_super_k_pow_1_2_freze_sfx(t, rt.pickRandom(3, 6), "", rt.pickRandom(2, 5), rt.pickRandom(1, 4), t.v.p, "", "");
+              p_powie_d_super_k_pow_1_2_freze_sfx(t, rt.pickRandom(3, 6, 541239293), "", rt.pickRandom(2, 5, 524461674), rt.pickRandom(1, 4, 306352627), t.v.p, "", "");
               t.v.catprotect = "1";
             }
           }
@@ -1075,14 +1075,14 @@ export function build(rt: Runtime) {
         return rt.call(th, f, U_p_basic_xmult_ymult_chec_nowarp, ["0", 0.45, -0.5, ""], false, 87, 87, 87, 2);
       case 87:
         if (!bool(item(t.l.touching_enemy, 1))) { f.pc = 89; continue; }
-        p_ApplyStatus_with_timer_to_player(t, item(G.l.nizhoni_statuslist, rt.pickRandom(1, 5)), 100, t.v.myenemy);
+        p_ApplyStatus_with_timer_to_player(t, item(G.l.nizhoni_statuslist, rt.pickRandom(1, 5, 1128455958)), 100, t.v.myenemy);
         return rt.call(th, f, U_explode1_nowarp, ["DM"], false, 91, 91, 91, 3);
       case 91:
         rt.deleteThisClone(t);
       case 89:
         p_i(t, t.v.p);
         if (!(lt(t.v.distanceenemy, 45) && gt(t.v.Timer, 15))) { f.pc = 93; continue; }
-        p_ApplyStatus_with_timer_to_player(t, item(G.l.nizhoni_statuslist, rt.pickRandom(6, 8)), 100, t.v.p);
+        p_ApplyStatus_with_timer_to_player(t, item(G.l.nizhoni_statuslist, rt.pickRandom(6, 8, 625127388)), 100, t.v.p);
         return rt.call(th, f, U_explode1_nowarp, ["DM"], false, 94, 94, 94, 3);
       case 94:
       case 93:
@@ -1180,18 +1180,18 @@ export function build(rt: Runtime) {
       case 132:
         if (!eq(t.v.hitboxID, "NM16")) { f.pc = 135; continue; }
         rt.startSound(t, "DN3");
-        return rt.call(th, f, U_vegetable_nowarp, [rt.pickRandom(1, 3)], false, 136, 136, 136, 1);
+        return rt.call(th, f, U_vegetable_nowarp, [rt.pickRandom(1, 3, 1648363468)], false, 136, 136, 136, 1);
       case 136:
       case 135:
         if (!eq(t.v.hitboxID, "brittle")) { f.pc = 138; continue; }
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(70, 100), (90 * num(t.v.misc1)), "", "", "", "", "1", "", "");
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(70, 100, 1614808230), (90 * num(t.v.misc1)), "", "", "", "", "1", "", "");
         p_List_Input_Key(t, item(G.l.Num_MD_ProjData, 28), ":");
         t.v.initialdir = t.v.misc1;
         rt.startSound(t, "ice");
         p_play_SFX_Volume_Bias(t, "DELI", 100);
         t.moveSteps(45);
-        t.v.misc5 = rt.pickRandom(-1, 4.5);
-        t.v.misc4 = rt.pickRandom(12, 18);
+        t.v.misc5 = rt.pickRandom(-1, 4.5, 1816139658);
+        t.v.misc4 = rt.pickRandom(12, 18, 1832917277);
         t.v.deliveli = "0";
         t.switchCostume("Iceball1");
       case 139:
@@ -1306,7 +1306,7 @@ export function build(rt: Runtime) {
       case 161:
         if (!eq(t.v.hitboxID, "NM10")) { f.pc = 171; continue; }
         p_List_Input_Key(t, item(G.l.Num_MD_ProjData, 81), ":");
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 90, (90 * num(t.v.misc1)), "none", "34", "", "", 15, rt.pickRandom(4, 9), "");
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 90, (90 * num(t.v.misc1)), "none", "34", "", "", 15, rt.pickRandom(4, 9, 238256413), "");
         rt.startSound(t, "bounce");
       case 172:
         return rt.call(th, f, U_PauseCheck_nowarp, [], false, 174, 174, 174, 2);
@@ -1326,16 +1326,16 @@ export function build(rt: Runtime) {
       case 171:
         if (!eq(t.v.hitboxID, "car1")) { f.pc = 179; continue; }
         t.v.Timer = "0";
-        if (eq(rt.pickRandom(1, 2), 1)) {
+        if (eq(rt.pickRandom(1, 2, 1026804506), 1)) {
           t.v.misc1 = -1;
         } else {
           t.v.misc1 = "1";
         }
         t.setXY(num((300 * num(t.v.misc1))), -89);
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, (-90 * num(t.v.misc1)), "lr", "", "", "", "0", "", ("car" + String(rt.pickRandom(1, 2))));
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, (-90 * num(t.v.misc1)), "lr", "", "", "", "0", "", ("car" + String(rt.pickRandom(1, 2, 976471649))));
         t.v.misc2 = "0";
         p_unstuck_ground(t);
-        t.setEffect("color", rt.pickRandom(0, 200));
+        t.setEffect("color", rt.pickRandom(0, 200, 959694030));
       case 180:
         p_unstuck_ground(t);
         t.setXY(t.x + num((-24 * num(t.v.misc1))), t.y);
@@ -1356,8 +1356,8 @@ export function build(rt: Runtime) {
         f.pc = 180; return Ctl.Yield;
       case 179:
         if (!listContains(t.l.falled, t.v.hitboxID)) { f.pc = 184; continue; }
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(30, 70), 90, "none", "", "", "", "", "", "");
-        t.setXY(num(rt.pickRandom(-300, 300)), 300);
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(30, 70, 758362602), 90, "none", "", "", "", "", "", "");
+        t.setXY(num(rt.pickRandom(-300, 300, 741584983)), 300);
       case 185:
         t.setXY(t.x, t.y + -12);
         p__2gate(t, 100, "false");
@@ -1399,8 +1399,8 @@ export function build(rt: Runtime) {
         f.pc = 190; return Ctl.Yield;
       case 189:
         if (!eq(t.v.hitboxID, "Gassy")) { f.pc = 194; continue; }
-        t.setXY(num(rt.pickRandom(-300, 300)), 0);
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(90, 120), rt.pickRandom(90, 120), "all", "", "", rt.pickRandom(0.6, -0.6), "", "", "");
+        t.setXY(num(rt.pickRandom(-300, 300, 657696888)), 0);
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, rt.pickRandom(90, 120, 372477365), rt.pickRandom(90, 120, 187923556), "all", "", "", rt.pickRandom(0.6, -0.6, 171145937), "", "", "");
         t.setEffect("ghost", 100);
       case 195:
         t.setDirection(t.direction + num(t.v.misc1));
@@ -1429,7 +1429,7 @@ export function build(rt: Runtime) {
         t.hide();
         p_play_SFX_Volume_Bias(t, "nuke", 40);
         p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 80, 90, "none", "", "", "", "0", "", "");
-        t.setXY(num(rt.pickRandom(-200, 200)), 300);
+        t.setXY(num(rt.pickRandom(-200, 200, 2066818205)), 300);
         t.v.p = t.v.misc4;
       case 200:
         return rt.call(th, f, U_PauseCheck_nowarp, [], false, 202, 202, 202, 2);
@@ -1479,8 +1479,8 @@ export function build(rt: Runtime) {
         p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 100, "", "all", "34", "", "", "", "", "");
         t.v.initialdir = item(G.l.P_States, (num(t.v.misc4) + 2));
         t.v.p = t.v.misc4;
-        t.v.misc1 = rt.pickRandom(3, 8);
-        t.v.misc2 = rt.pickRandom(8, 23);
+        t.v.misc1 = rt.pickRandom(3, 8, 305219794);
+        t.v.misc2 = rt.pickRandom(8, 23, 321997413);
         if (eq(t.v.hitboxID, "anchor")) {
           p_List_Input_Key(t, item(G.l.Num_MD_ProjData, 32), ":");
           p_misc(t, "5", 14, "", "", "false");
@@ -1901,8 +1901,8 @@ export function build(rt: Runtime) {
         if (!eq(G.v.settingmenu, 2)) { f.pc = 3; continue; }
         rt.setVolume(t, (80 * num((num(G.v.VolumeSFX) / 100)))); f.pc = 4; return rt.suspend(th);
       case 4:
-        rt.startSound(t, rt.pickRandom(1, 93));
-        f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * num(rt.pickRandom(0, 0.3)));
+        rt.startSound(t, rt.pickRandom(1, 93, 1580438203));
+        f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * num(rt.pickRandom(0, 0.3, 1513327727)));
         rt.requestRedraw(); f.pc = 5; return Ctl.Yield;
       case 5:
         if (rt.currentMSecs - f.l[0]! < f.l[1]!) return Ctl.Yield;
@@ -1932,12 +1932,12 @@ export function build(rt: Runtime) {
   function s28(t: T): void {
     if (eq(t.costumeName(), "nul")) {
       if (lt(G.l.guys.length, 12)) {
-        t.v.misc2 = rt.pickRandom(1, 19);
+        t.v.misc2 = rt.pickRandom(1, 19, 1211330585);
         if (listContains(G.l.Num_G_ModifierAll, "ram")) {
           t.v.misc2 = (0 + num((letterOf(2, item(G.l.Num_G_ModifierAll, (indexOf(G.l.Num_G_ModifierAll, "ram") + 1))) + letterOf(3, item(G.l.Num_G_ModifierAll, (indexOf(G.l.Num_G_ModifierAll, "ram") + 1))))));
         }
         if (gt(item(G.l.Num_G_GameData, 2), 3)) {
-          p_create_clone_1_2(t, rt.pickRandom(1, 2), "rampageAI");
+          p_create_clone_1_2(t, rt.pickRandom(1, 2, 557055028), "rampageAI");
         } else {
           p_create_clone_1_2(t, "2", "rampageAI");
         }
@@ -1948,7 +1948,7 @@ export function build(rt: Runtime) {
   /** when I receive FALLMONEY #29 */
   function s29(t: T): void {
     if (eq(t.costumeName(), "nul")) {
-      if (eq(rt.pickRandom(1, 2), 1)) {
+      if (eq(rt.pickRandom(1, 2, 1614287631), 1)) {
         p_create_clone_1_2(t, "0", "dollar");
       } else {
         p_create_clone_1_2(t, "0", "coin");
@@ -1960,7 +1960,7 @@ export function build(rt: Runtime) {
   function s30(t: T): void {
     if (eq(t.costumeName(), "nul")) {
       if (lt(G.l.guys.length, 12)) {
-        t.v.misc2 = rt.pickRandom(1, 19);
+        t.v.misc2 = rt.pickRandom(1, 19, 741903027);
         p_create_clone_1_2(t, "1", "rampageAI");
       }
     }
@@ -2490,7 +2490,7 @@ export function build(rt: Runtime) {
       switch (f.pc) {
       case 0:
         p_Projectile_Amt_Change(t, t.v.p, "-");
-        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3, 1898306540))));
         t.switchCostume("explode1");
         f.l[0] = Math.round(3);
       case 1:
@@ -2582,8 +2582,8 @@ export function build(rt: Runtime) {
     for (;;) {
       switch (f.pc) {
       case 0:
-        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 150, (90 * num(t.v.misc1)), "all", rt.pickRandom(34, 54), rt.pickRandom(-12, 12), "0", "0", "0", "");
-        t.setDirection(t.direction + num(rt.pickRandom(-8, 8)));
+        p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 150, (90 * num(t.v.misc1)), "all", rt.pickRandom(34, 54, 488640770), rt.pickRandom(-12, 12, 471863151), "0", "0", "0", "");
+        t.setDirection(t.direction + num(rt.pickRandom(-8, 8, 455085532)));
         f.l[0] = rt.currentMSecs; f.l[1] = Math.max(0, 1000 * num(f.a[0]));
         rt.requestRedraw(); f.pc = 1; return Ctl.Yield;
       case 1:
@@ -2706,7 +2706,7 @@ export function build(rt: Runtime) {
     for (;;) {
       switch (f.pc) {
       case 0:
-        if (!eq(rt.pickRandom(1, 35), 1)) { f.pc = 1; continue; }
+        if (!eq(rt.pickRandom(1, 35, 1126830256), 1)) { f.pc = 1; continue; }
         if (!lt(t.v.distanceenemy, 110)) { f.pc = 2; continue; }
         if (lt(t.v.distanceenemy, 110)) {
           t.v.Num_x = "0";
@@ -3031,7 +3031,7 @@ export function build(rt: Runtime) {
       case 0:
         p_Projectile_Amt_Change(t, t.v.p, "-");
         t.setSize(100);
-        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3, 1797096373))));
         rt.startSound(t, "explosion (8)");
         rt.startSound(t, "tone");
         t.switchCostume("flashbang");
@@ -3113,7 +3113,7 @@ export function build(rt: Runtime) {
       switch (f.pc) {
       case 0:
         p_Projectile_Amt_Change(t, t.v.p, "-");
-        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, ("boom1" + String(rt.pickRandom(1, 3, 2049305111))));
         t.switchCostume("tomato1");
         t.setDirection(90);
         f.l[0] = Math.round(3);
@@ -3348,8 +3348,8 @@ export function build(rt: Runtime) {
     p_check_status(t, item(G.l.P_Char, a_1_2), item(G.l.P_States, a_1_2), a_1_2);
     if (eq(a_1_2, 1)) {
       if ((eq(G.v.Num_storybattle, 2) && bool(item(G.l.T_C_Num, 30)))) {
-        if (eq(rt.pickRandom(0, (100 - num((20 * num(item(G.l.T_C_Num, 30)))))), 0)) {
-          if (eq(rt.pickRandom(1, 2), 1)) {
+        if (eq(rt.pickRandom(0, (100 - num((20 * num(item(G.l.T_C_Num, 30))))), 1169388781), 0)) {
+          if (eq(rt.pickRandom(1, 2, 1700226516), 1)) {
             p_ApplyStatus_with_timer_to_player(t, "Fire", 25, "2");
           } else {
             p_ApplyStatus_with_timer_to_player(t, "Brittle", 25, "2");
@@ -3368,7 +3368,7 @@ export function build(rt: Runtime) {
     if (eq(a_fee, "")) {
       p_hitstun_and_iframes(t, a_1_2, a_dam);
       if (eq(a_1_2, 1)) {
-        if ((eq(G.v.Num_storybattle, 2) && eq(rt.pickRandom(0, (80 - num((2 * num(item(G.l.T_C_Num, 8)))))), 1))) {
+        if ((eq(G.v.Num_storybattle, 2) && eq(rt.pickRandom(0, (80 - num((2 * num(item(G.l.T_C_Num, 8))))), 666060211), 1))) {
           replaceItem(G.l.P_Stun, (3 - num(a_1_2)), 400);
         }
       }
@@ -3386,7 +3386,7 @@ export function build(rt: Runtime) {
     }
     if (gt(item(G.l.P_Hitstun, (3 - num(a_1_2))), 18)) {
       rt.startSound(t, ("D" + String(item(G.l.P_Char, (3 - num(a_1_2))))));
-      rt.startSound(t, (String(item(G.l.Num_MD_Announcer, item(G.l.P_Char, (3 - num(a_1_2))))) + ("hurt" + String(rt.pickRandom(1, 3)))));
+      rt.startSound(t, (String(item(G.l.Num_MD_Announcer, item(G.l.P_Char, (3 - num(a_1_2))))) + ("hurt" + String(rt.pickRandom(1, 3, 542372126)))));
     }
     replaceItem(G.l.ram, (10 + num(a_1_2)), (num(item(G.l.ram, (10 + num(a_1_2)))) + num(a_dam)));
     if (gt(item(G.l.ram, (10 + num(a_1_2))), 59)) {
@@ -3403,7 +3403,7 @@ export function build(rt: Runtime) {
     } else {
       replaceItem(G.l.P_Hitstun, (3 - num(a_1_2)), (num(item(G.l.P_Hitstun, (3 - num(a_1_2)))) + num(a_d)));
     }
-    if (((eq(item(G.l.P_Char, a_1_2), 14) && eq(item(G.l.P_States, a_1_2), "SM")) && eq(rt.pickRandom(1, 5), 1))) {
+    if (((eq(item(G.l.P_Char, a_1_2), 14) && eq(item(G.l.P_States, a_1_2), "SM")) && eq(rt.pickRandom(1, 5, 743703554), 1))) {
       rt.broadcast(("fishy" + String(a_1_2)));
       rt.startSound(t, "crunch");
       addTo(G.l.Num_G_ParticlesActive, (String((3 - num(a_1_2))) + ":powie:0: : "));
@@ -3534,7 +3534,7 @@ export function build(rt: Runtime) {
       addTo(t.l.Local_Return2, (10 * num(item(G.l.T_C_Num, 141))));
     }
     if (listContains(t.l.Local_Return2, "Trip")) {
-      if (gt(item(t.l.Local_Return2, (indexOf(t.l.Local_Return2, "Trip") + 1)), rt.pickRandom(1, 100))) {
+      if (gt(item(t.l.Local_Return2, (indexOf(t.l.Local_Return2, "Trip") + 1)), rt.pickRandom(1, 100, 574941626))) {
         if (eq(item(G.l.P_Stunlock, (3 - num(a_1_2))), 0)) {
           replaceItem(G.l.Num_G_VelChange, (num((3 - num(a_1_2))) * 2), 11);
           rt.broadcast(("Trip" + String((3 - num(a_1_2)))));
@@ -3595,7 +3595,7 @@ export function build(rt: Runtime) {
         }
         rt.startSound(t, (String(a_state) + String(a_char)));
         if (!listContains(t.l.Local_Return2, "Silent")) {
-          rt.startSound(t, ((String(t.v.mysfx) + "pre") + String(rt.pickRandom(1, 3))));
+          rt.startSound(t, ((String(t.v.mysfx) + "pre") + String(rt.pickRandom(1, 3, 459175579))));
         }
         if ((listContains(t.l.Local_Return2, "AutoFish") && (eq(item(G.l.Num_G_Power, a_1_2), 0) && gt(item(G.l.Num_G_Fish_Num, a_1_2), 0)))) {
           replaceItem(G.l.Num_G_Fish_Num, a_1_2, (num(item(G.l.Num_G_Fish_Num, a_1_2)) - 1));
@@ -3876,11 +3876,11 @@ export function build(rt: Runtime) {
   /** define cat set up */
   function p_cat_set_up(t: T): void {
     p_goTo_P(t, t.v.p);
-    p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 100, (90 * num(t.v.misc1)), "", "", "", "", rt.pickRandom(75, 100), "", "");
+    p_STARTUP_size_direction_all_leftright_none_y_x_misc1_misc2_misc3_cost(t, 100, (90 * num(t.v.misc1)), "", "", "", "", rt.pickRandom(75, 100, 1865657726), "", "");
     p_play_SFX_Volume_Bias(t, "DELI", 100);
     t.moveSteps(34);
     t.v.Timer = "0";
-    t.v.catrange = rt.pickRandom(23, 4);
+    t.v.catrange = rt.pickRandom(23, 4, 1764992012);
     t.v.catHP = 10;
   }
 
@@ -3969,9 +3969,9 @@ export function build(rt: Runtime) {
       G.v.score_im_lazy_rn = num(G.v.score_im_lazy_rn) + 15;
       p_hit_sfx_rsm_die(t, "");
       t.v.hurt = "1";
-      t.v.catIframes = rt.pickRandom(7, 16);
+      t.v.catIframes = rt.pickRandom(7, 16, 372942504);
       t.v.catHP = num(t.v.catHP) + -1;
-      t.v.Num_y = rt.pickRandom(8, 16);
+      t.v.Num_y = rt.pickRandom(8, 16, 423275361);
       if (gt((t.xPosition() - num(item(t.l.tempcat, 3))), 0)) {
         p_direction_cat_randoms(t, "1", 22, 23);
       } else {
@@ -4204,7 +4204,7 @@ export function build(rt: Runtime) {
   /** define rtet %b %s */
   function p_rtet(t: T, a_peter: Value, a_1_2: Value): void {
     if (bool(a_peter)) {
-      if (eq(rt.pickRandom(1, 7), 1)) {
+      if (eq(rt.pickRandom(1, 7, 2083222320), 1)) {
         replaceItem(G.l.P_Stun, (3 - num(a_1_2)), 300);
       }
     }
@@ -4277,7 +4277,7 @@ export function build(rt: Runtime) {
     }
     t.v.misc8 = num(t.v.misc8) + 1;
     if (eq(G.v.Num_storybattle, 2)) {
-      if (gt(rt.pickRandom(0, 100), (100 - num((5 * num(item(G.l.T_C_Num, 33))))))) {
+      if (gt(rt.pickRandom(0, 100, 1044714958), (100 - num((5 * num(item(G.l.T_C_Num, 33))))))) {
         replaceItem(G.l.Num_G_Power, 1, "1");
       }
     }
@@ -4377,7 +4377,7 @@ export function build(rt: Runtime) {
   function p_gimmickhit(t: T, a_1_2: Value, a_char: Value, a_state: Value, a_gim: Value): void {
     replaceItem(G.l.ram, 71, (String(a_char) + String(a_state)));
     if (eq(item(G.l.ram, 71), "16AM")) {
-      rt.startSound(t, ("phit" + String(rt.pickRandom(1, 3))));
+      rt.startSound(t, ("phit" + String(rt.pickRandom(1, 3, 1361422732))));
     }
     if (eq(item(G.l.ram, 71), "13SN")) {
       t.v.krips = num(t.v.krips) + 1;
@@ -4391,7 +4391,7 @@ export function build(rt: Runtime) {
     if ((eq(item(G.l.ram, 71), "8NN") || eq(item(G.l.ram, 71), "8SN"))) {
       t.v.krips = num(t.v.krips) + 1;
       if (lt(t.v.krips, 3)) {
-        rt.startSound(t, ("phit" + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, ("phit" + String(rt.pickRandom(1, 3, 1529198922))));
       }
     }
     if (eq(item(G.l.ram, 71), "7NM")) {
@@ -4504,7 +4504,7 @@ export function build(rt: Runtime) {
               if (listContains(G.l.T_LO, 97)) {
                 p_snap_player_to(t, "2", item(G.l.P_Pos, 1), item(G.l.P_Pos, 2));
               }
-              if ((listContains(G.l.T_LO, 99) && eq(rt.pickRandom(1, 10), 1))) {
+              if ((listContains(G.l.T_LO, 99) && eq(rt.pickRandom(1, 10, 491892174), 1))) {
                 addTo(G.l.Num_G_ParticlesActive, "1:gain1:0: : ");
                 replaceItem(G.l.T_RunInfo, 5, (num(item(G.l.T_RunInfo, 5)) + 0.1));
               }
@@ -4707,9 +4707,9 @@ export function build(rt: Runtime) {
       rt.startSound(t, "punch");
       rt.startSound(t, "meow3");
       rt.startSound(t, "hit");
-      t.v.catIframes = rt.pickRandom(14, 32);
+      t.v.catIframes = rt.pickRandom(14, 32, 321556128);
       t.v.catHP = num(t.v.catHP) + -1;
-      t.v.Num_y = rt.pickRandom(5, 23);
+      t.v.Num_y = rt.pickRandom(5, 23, 438999461);
       if (gt((t.xPosition() - num(item(t.l.tempcat, 3))), 0)) {
         p_direction_cat_randoms(t, -1, 22, 23);
       } else {
@@ -4732,7 +4732,7 @@ export function build(rt: Runtime) {
 
   /** define direction cat %s randoms %s %s */
   function p_direction_cat_randoms(t: T, a_Num: Value, a_1: Value, a_2: Value): void {
-    t.v.Num_x = (num(rt.pickRandom(a_1, a_2)) * num((t.direction / num((90 * num(a_Num))))));
+    t.v.Num_x = (num(rt.pickRandom(a_1, a_2, 862674109)) * num((t.direction / num((90 * num(a_Num))))));
   }
 
   /** define im projectile damage haha %s %s */
@@ -4799,13 +4799,13 @@ export function build(rt: Runtime) {
       }
     }
     if (eq(a_move, "DM15")) {
-      p_List_Input_Key(t, item(G.l.Num_MD_ProjData, (34 + num(rt.pickRandom(1, 5)))), ":");
+      p_List_Input_Key(t, item(G.l.Num_MD_ProjData, (34 + num(rt.pickRandom(1, 5, 70333128)))), ":");
     }
     if ((eq(a_move, "DM30") && lt(t.v.Timer, 5))) {
       if (eq(t.v.Timer, 1)) {
         p_yeash(t, 30, "DM");
       }
-      replaceItem(G.l.ram, (94 + num(a_1_2)), rt.pickRandom(1, 10));
+      replaceItem(G.l.ram, (94 + num(a_1_2)), rt.pickRandom(1, 10, 590983770));
       p_List_Input_Key(t, item(G.l.Num_MD_ProjData, (88 + num(item(G.l.ram, (94 + num(a_1_2)))))), ":");
     }
     if (listContains(t.l.Local_Return2, "Reflect")) {
@@ -4830,7 +4830,7 @@ export function build(rt: Runtime) {
     if (eq(t.v.Timer, a_f)) {
       replaceItem(G.l.ram, (22 + num(a_1_2)), "1");
       if (!listContains(t.l.Local_Return2, "Silent")) {
-        rt.startSound(t, ((String(t.v.mysfx) + "post") + String(rt.pickRandom(1, 3))));
+        rt.startSound(t, ((String(t.v.mysfx) + "post") + String(rt.pickRandom(1, 3, 772203892))));
       }
     }
     if ((eq(t.v.Timer, 5) || listContains(t.l.Local_Return2, "Aura"))) {
@@ -5019,7 +5019,7 @@ export function build(rt: Runtime) {
       replaceItem(G.l.P_Shield, (3 - num(a_f)), (num(item(G.l.P_Shield, (3 - num(a_f)))) - num((num(a_e) * num(t.v.m)))));
       t.v.misc8 = a_e;
     }
-    if ((eq(item(G.l.P_StatusEffects, a_f), "Lucky") && eq(rt.pickRandom(1, 5), 1))) {
+    if ((eq(item(G.l.P_StatusEffects, a_f), "Lucky") && eq(rt.pickRandom(1, 5, 1531758778), 1))) {
       replaceItem(G.l.P_Shield, (3 - num(a_f)), "0");
       rt.startSound(t, "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
       rt.startSound(t, "DN2");
@@ -5073,7 +5073,7 @@ export function build(rt: Runtime) {
     t.v.ReflectorBuff = "1";
     if (eq((String(a_char) + String(a_state)), "5NM")) {
       t.v.NonUniform = "1";
-      t.v.hitboxID = item(G.l.NIZHONI_SAFEPROJECTILES, rt.pickRandom(1, 11));
+      t.v.hitboxID = item(G.l.NIZHONI_SAFEPROJECTILES, rt.pickRandom(1, 11, 1983542344));
       if ((eq(t.v.p, 1) && eq(G.v.gimmick1, 3))) {
         return;
       }
@@ -5097,7 +5097,7 @@ export function build(rt: Runtime) {
       }
     }
     if (((eq(a_char, 10) && eq(a_state, "SM")) || eq(a_char, 23))) {
-      for (let i11 = Math.round(num(rt.pickRandom(1, 3))); i11-- > 0; ) {
+      for (let i11 = Math.round(num(rt.pickRandom(1, 3, 1413154882))); i11-- > 0; ) {
         rt.createClone(t, "_myself_");
       }
     }
