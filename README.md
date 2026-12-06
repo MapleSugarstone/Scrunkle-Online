@@ -85,6 +85,7 @@ The room server listens on port 8788, and the page forwards '/api' to it.
 | `npm run test:rollback` | Restores random earlier snapshots and checks that the re-simulated frames match a straight run, in the parity digest and in the hash online players compare. |
 | `npm run test:net` | Plays two simulated peers with latency, jitter and packet loss and checks they agree. Add `-- --replay` to record each peer's replays as an online page does and play them back. |
 | `npx tsx tools/replay-test.ts <scenario>` | Records the matches in a scenario as replays and checks that each plays back the same. |
+| `npx tsx tools/video-check.ts [folder] [seconds]` | Records a sample video in each format the replay recorder uses and prints what `ffprobe` reads before and after `src/client/video-fix.ts` rewrites it. Needs `ffmpeg` on the path. |
 | `npx tsx tools/replay-check.ts <file>` | Plays a saved `.meow` file back and checks its state hashes, to tell which player's game diverged in a desync. |
 | `npx tsx tools/replay-perf.ts <file>` | Times a saved replay's frames, snapshot saves and loads, and lists the slowest frames. |
 | `npm run test:math` | Checks the portable math functions bit for bit. |

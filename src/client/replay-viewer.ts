@@ -5,6 +5,7 @@ import { loadSnapshot, saveSnapshot, type Snapshot } from '../engine/snapshot.ts
 import { snapshotHash } from '../net/rollback.ts';
 import { startFixedLoop, type Game } from './game.ts';
 import { clock, replayFrames, replayName, type ReplayBody, type ReplayMeta } from './replay.ts';
+import { finishVideoFile } from './video-fix.ts';
 
 export interface ReplayViewerOptions {
   /** The game, with a fresh runtime made with the replay's `t0`. */
@@ -36,6 +37,9 @@ export interface VideoOptions {
   /** Called with the finished video and its file extension. */
   done: (video: Blob, extension: string) => void;
 }
+
+/** Videos run at the game's frame rate. */
+const VIDEO_FPS = 30;
 
 /** MP4 where the browser can record it, otherwise WebM. */
 const VIDEO_TYPES = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
@@ -247,7 +251,7 @@ export function runReplayViewer(o: ReplayViewerOptions): () => void {
     video.setCanvasSize([quality.width, quality.height]);
     game.present();
     game.audio.resume();
-    const tracks = [...game.canvas.captureStream(30).getVideoTracks(), ...game.audio.capture().getAudioTracks()];
+    const tracks = [...game.canvas.captureStream(VIDEO_FPS).getVideoTracks(), ...game.audio.capture().getAudioTracks()];
     const rec = new MediaRecorder(new MediaStream(tracks), { mimeType: type, videoBitsPerSecond: quality.bitrate, audioBitsPerSecond: 160_000 });
     const chunks: Blob[] = [];
     let complete = false;
@@ -257,8 +261,13 @@ export function runReplayViewer(o: ReplayViewerOptions): () => void {
     rec.onstop = () => {
       for (const t of tracks) t.stop();
       if (!complete) return;
-      video.done(new Blob(chunks, { type }), type.startsWith('video/mp4') ? 'mp4' : 'webm');
-      o.onExit();
+      const ext = type.startsWith('video/mp4') ? 'mp4' : 'webm';
+      void new Blob(chunks)
+        .arrayBuffer()
+        .then((buf) => {
+          video.done(new Blob(finishVideoFile(new Uint8Array(buf), ext, VIDEO_FPS) as BlobPart[], { type }), ext);
+          o.onExit();
+        });
     };
     finishVideo = () => {
       complete = true;

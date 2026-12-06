@@ -534,8 +534,8 @@ export class Lobby {
       }
     };
     const kinds = el('div', 'export-kind');
-    const mp4 = el('button', 'lobby-option', 'MP4');
-    mp4.title = 'A video of the replay';
+    const mp4 = el('button', 'lobby-option', 'Video');
+    mp4.title = 'A video of the replay: MP4, or WebM in browsers that cannot record MP4';
     const file = el('button', 'lobby-option', REPLAY_FILE_TYPE.slice(1).toUpperCase());
     file.title = 'The replay as a file another player can upload';
     kinds.append(mp4, file);
