@@ -196,3 +196,47 @@ export function fromBase64(s: string): ArrayBuffer {
   for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
   return b.buffer;
 }
+
+/** Room for a piece's `id.index.count:` header, which `.` and `:` keep apart from base64. */
+const PIECE_HEAD = 24;
+const PIECES_MAX = 64;
+
+/**
+ * A packet as room relay messages of at most `max` characters: its base64 when that fits, else numbered pieces of it.
+ * A packet with a full save code in it is about twice the room's limit.
+ */
+export function relayPieces(buf: ArrayBuffer, id: number, max: number): string[] {
+  const all = toBase64(buf);
+  if (all.length <= max) return [all];
+  const size = max - PIECE_HEAD;
+  const count = Math.ceil(all.length / size);
+  if (count > PIECES_MAX) return [];
+  const out: string[] = [];
+  for (let i = 0; i < count; i++) out.push(`${id % 1e6}.${i}.${count}:${all.slice(i * size, (i + 1) * size)}`);
+  return out;
+}
+
+/** Puts relayed pieces back into packets. The room socket keeps one sender's messages in order, so a gap means a piece was lost. */
+export class RelayJoiner {
+  private parts = new Map<number, { id: string; count: number; got: string[] }>();
+
+  /** The whole packet once `data` completes it, else null. */
+  add(from: number, data: string): ArrayBuffer | null {
+    const m = /^(\d{1,6})\.(\d{1,2})\.(\d{1,2}):/.exec(data);
+    if (!m) return fromBase64(data);
+    const [head, id] = m;
+    const index = Number(m[2]);
+    const count = Number(m[3]);
+    if (count < 2 || count > PIECES_MAX || index >= count) return null;
+    if (index === 0) this.parts.set(from, { id, count, got: [] });
+    const p = this.parts.get(from);
+    if (!p || p.id !== id || p.count !== count || p.got.length !== index) {
+      this.parts.delete(from);
+      return null;
+    }
+    p.got.push(data.slice(head.length));
+    if (p.got.length < count) return null;
+    this.parts.delete(from);
+    return fromBase64(p.got.join(''));
+  }
+}

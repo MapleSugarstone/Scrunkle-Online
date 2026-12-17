@@ -2,14 +2,21 @@
 // without retransmission for the lowest latency. Setup messages go through the room. If a
 // direct link cannot be made, or goes quiet during a game, packets for that player also go
 // through the room's relay.
+import { RELAY_MAX } from './protocol.ts';
 import type { RoomClient } from './room-client.ts';
-import { fromBase64, toBase64 } from './wire.ts';
+import { RelayJoiner, relayPieces } from './wire.ts';
 
 const ICE_SERVERS: RTCIceServer[] = [{ urls: 'stun:stun.cloudflare.com:3478' }, { urls: 'stun:stun.l.google.com:19302' }];
 const DIRECT_TIMEOUT_MS = 8_000;
 /** During a game every peer sends a packet each frame, so this long without one means the link is failing. */
 const QUIET_MS = 1_000;
 const WATCH_MS = 250;
+/**
+ * Relay messages a second this player may send, and the most saved up. The room closes a socket that sends over 1,800
+ * in 10 seconds. A packet skipped here costs nothing, because the next one repeats its inputs.
+ */
+const RELAY_RATE = 120;
+const RELAY_BURST = 180;
 
 export type LinkState = 'connecting' | 'direct' | 'relay';
 
@@ -25,6 +32,10 @@ interface Link {
 export class Mesh {
   private links = new Map<number, Link>();
   private watcher: ReturnType<typeof setInterval> | null = null;
+  private joiner = new RelayJoiner();
+  private pieceId = 0;
+  private relayTokens = RELAY_BURST;
+  private relayRefill = performance.now();
   onPacket: (data: ArrayBuffer) => void = () => {};
   onLinkChange: (seat: number, state: LinkState) => void = () => {};
   /** Called when a link switches to the relay, with the reason, for diagnostics. */
@@ -173,10 +184,11 @@ export class Mesh {
     }
   }
 
-  /** Packets that came through the room's relay. */
-  relayed(data: string): void {
+  /** Packets, or pieces of them, that came through the room's relay. */
+  relayed(from: number, data: string): void {
     try {
-      this.onPacket(fromBase64(data));
+      const packet = this.joiner.add(from, data);
+      if (packet) this.onPacket(packet);
     } catch {
       // Ignore malformed relay data.
     }
@@ -192,7 +204,17 @@ export class Mesh {
         // The relay below still carries it if the link has fallen back.
       }
     }
-    if (link.state === 'relay') this.room.send({ type: 'relay', to: seat, data: toBase64(data) });
+    if (link.state === 'relay') this.relay(seat, data);
+  }
+
+  private relay(seat: number, data: ArrayBuffer): void {
+    const now = performance.now();
+    this.relayTokens = Math.min(RELAY_BURST, this.relayTokens + ((now - this.relayRefill) / 1000) * RELAY_RATE);
+    this.relayRefill = now;
+    const pieces = relayPieces(data, ++this.pieceId, RELAY_MAX);
+    if (!pieces.length || pieces.length > this.relayTokens) return;
+    this.relayTokens -= pieces.length;
+    for (const p of pieces) this.room.send({ type: 'relay', to: seat, data: p });
   }
 
   close(): void {

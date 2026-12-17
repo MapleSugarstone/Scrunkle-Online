@@ -39,7 +39,8 @@ export interface SessionStats {
 
 const SEND_WINDOW = 64;
 const CHECK_EVERY = 60;
-const SILENT_MS = 3000;
+/** How long a seat's input may hold the game back before the seat counts as waited for. */
+const STALL_MS = 3000;
 
 function sameInput(a: PlayerInput | undefined, b: PlayerInput | undefined): boolean {
   if (!a || !b) return false;
@@ -88,6 +89,8 @@ export class RollbackSession {
   private peerAck = new Map<number, number>();
   private peerFrame = new Map<number, number>();
   private peerHeard = new Map<number, number>();
+  /** When each seat's confirmed input last grew. */
+  private inputAt = new Map<number, number>();
   private rtt = new Map<number, number>();
   private advantageAvg = 0;
   private skipCooldown = 0;
@@ -126,6 +129,7 @@ export class RollbackSession {
       this.peerAck.set(s, this.delay);
       this.peerFrame.set(s, 0);
       this.peerHeard.set(s, this.now());
+      this.inputAt.set(s, this.now());
     }
     this.snaps.set(0, saveSnapshot(this.rt));
   }
@@ -200,6 +204,7 @@ export class RollbackSession {
         if (!u || !sameInput(u[s], inp)) this.rollbackFrom = Math.min(this.rollbackFrom, g);
       }
     });
+    if (last > this.lastConf.get(s)!) this.inputAt.set(s, this.now());
     this.lastConf.set(s, last);
     this.peerAck.set(s, Math.max(this.peerAck.get(s)!, p.ack));
     this.peerFrame.set(s, Math.max(this.peerFrame.get(s)!, p.frame));
@@ -250,7 +255,8 @@ export class RollbackSession {
       oldest = Math.min(oldest, c);
       if (next - c > this.maxPrediction) waiting.push(s);
     }
-    this.stats.waitingFor = waiting.filter((s) => this.now() - this.peerHeard.get(s)! > SILENT_MS);
+    // A peer whose game stopped still answers pings, so what counts is how long since its input last moved on.
+    this.stats.waitingFor = waiting.filter((s) => this.now() - this.inputAt.get(s)! > STALL_MS);
     for (const s of this.remotes) this.stats.silentFor[s] = this.now() - this.peerHeard.get(s)!;
     let advance = waiting.length === 0;
 
@@ -337,17 +343,24 @@ export class RollbackSession {
 
   /**
    * Host side of dropping a seat that left: the last frame of its input everyone will use, and the
-   * inputs this peer holds up to that frame, for peers that received fewer of them.
+   * inputs this peer holds up to that frame, for peers that received fewer of them, in at most `maxBytes`.
    */
-  dropOffer(seat: number): { frame: number; data: ArrayBuffer } {
+  dropOffer(seat: number, maxBytes = Infinity): { frame: number; data: ArrayBuffer } {
     const frame = this.lastConf.get(seat)!;
     const map = this.inputs.get(seat)!;
     let first = frame;
     while (first > 1 && map.has(first - 1) && frame - first < 120) first--;
-    const list: PlayerInput[] = [];
-    for (let f = first; f <= frame; f++) list.push(map.get(f) ?? EMPTY);
-    const p: Packet = { kind: Kind.Inputs, from: seat, ack: 0, frame: 0, first, inputs: list, checkFrame: 0, checkHash: 0 };
-    return { frame, data: encodePacket(p) };
+    const encode = (): ArrayBuffer => {
+      const list: PlayerInput[] = [];
+      for (let f = first; f <= frame; f++) list.push(map.get(f) ?? EMPTY);
+      return encodePacket({ kind: Kind.Inputs, from: seat, ack: 0, frame: 0, first, inputs: list, checkFrame: 0, checkHash: 0 });
+    };
+    let data = encode();
+    while (data.byteLength > maxBytes && first < frame) {
+      first++;
+      data = encode();
+    }
+    return { frame, data };
   }
 
   /** Every peer applies the same drop: real input through `frame`, empty input after it. */

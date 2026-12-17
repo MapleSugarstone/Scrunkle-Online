@@ -1,7 +1,7 @@
 // The browser end of a matchmaking room: join-code requests, the room socket with pings, and a
 // reconnect that takes a dropped seat back with its token. Every message from the room passes
 // `readRoom` before anything reads it.
-import { readQueueReply, readRoom, type FromRoom, type QueueReply, type ToRoom } from './protocol.ts';
+import { readClient, readQueueReply, readRoom, type FromRoom, type QueueReply, type ToRoom } from './protocol.ts';
 
 declare const __BUILD__: string;
 declare const __RELAY_URL__: string;
@@ -50,6 +50,8 @@ export class RoomClient {
   seat = -1;
   onMessage: (m: FromRoom) => void = () => {};
   onStatus: (s: 'open' | 'reconnecting' | 'closed', why?: string) => void = () => {};
+  /** A message this client did not send because the room would refuse it. */
+  onUnsendable: (type: string, why: string, length: number) => void = () => {};
 
   constructor(private room: string, private name: string) {}
 
@@ -96,7 +98,12 @@ export class RoomClient {
   }
 
   send(m: ToRoom): void {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(m));
+    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
+    const raw = JSON.stringify(m);
+    // The room closes the socket on a message it cannot read, so one it would refuse stays here.
+    const read = readClient(raw);
+    if ('why' in read) this.onUnsendable(m.type, read.why, raw.length);
+    else this.ws.send(raw);
   }
 
   close(): void {

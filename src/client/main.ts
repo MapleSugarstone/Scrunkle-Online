@@ -156,6 +156,12 @@ let mesh: Mesh | null = null;
 let online: OnlineGame | null = null;
 // Closing the page says goodbye, so the other player goes on without this one instead of waiting.
 window.addEventListener('pagehide', () => online?.leave());
+// A page that comes back from the browser's page cache already said goodbye, so its game is over.
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted || !online) return;
+  backToStart();
+  lobby.setStatus('You left the online game when you left the page.');
+});
 let seats: SeatInfo[] = [];
 let host = 0;
 let code = '';
@@ -300,6 +306,7 @@ function connect(roomId: string, name: string): void {
     else if (s === 'closed' && !online) lobby.setStatus('Disconnected from the room.');
     else if (s === 'open') lobby.setStatus('');
   };
+  room.onUnsendable = (type, why, length) => report('room-unsendable', { type, why, length, ...(online?.diagnostics() ?? {}) });
   room.onMessage = (m) => {
     switch (m.type) {
       case 'welcome':
@@ -330,12 +337,17 @@ function connect(roomId: string, name: string): void {
         void mesh?.signal(m.from, m.data);
         break;
       case 'relay':
-        mesh?.relayed(m.data);
+        mesh?.relayed(m.from, m.data);
         break;
       case 'go':
         begin(m.start);
         break;
       case 'refused':
+        // During a game the room refuses a reconnect only for a seat the host continued without.
+        if (online) {
+          online.wentOnWithoutMe();
+          break;
+        }
         // A room refused to its own host has nobody in it, so its code is withdrawn.
         if (hosting && code) void cancelRoom(code);
         lobby.setStatus(m.reason);
@@ -365,6 +377,7 @@ function begin(start: StartInfo): void {
     mesh = null;
   };
   online = new OnlineGame(game, room, mesh, start, room.seat, names, hud, host);
+  online.onExit = () => backToStart();
   (window as unknown as { __online: OnlineGame }).__online = online;
   // Online, a frame is recorded once every player's input for it is confirmed.
   const replay = recorder(start.t0, true, start.seats.map((s) => names.get(s) ?? `P${s + 1}`));

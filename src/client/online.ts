@@ -5,7 +5,7 @@ import type { SoundEvent } from '../engine/sound-model.ts';
 import { RollbackSession } from '../net/rollback.ts';
 import type { Mesh } from '../net/mesh.ts';
 import type { RoomClient } from '../net/room-client.ts';
-import type { SeatInfo, StartInfo } from '../net/protocol.ts';
+import { DROP_MAX, type SeatInfo, type StartInfo } from '../net/protocol.ts';
 import { report, reportContext } from '../net/report.ts';
 import { fromBase64, toBase64 } from '../net/wire.ts';
 import { loadControls, seatKeys, translateKeys } from './controls.ts';
@@ -76,7 +76,10 @@ export class OnlineGame {
   private stuckSince: number | null = null;
   private freezeReported = false;
   private desyncReported = false;
+  private over = false;
   host: number;
+  /** Leaves the game from the panel shown after the host continued without this player. */
+  onExit: () => void = () => {};
 
   constructor(
     public game: Game,
@@ -130,6 +133,11 @@ export class OnlineGame {
   /** Seat list updates from the room: who is connected and who hosts now. */
   seatsChanged(seats: SeatInfo[], host: number): void {
     this.host = host;
+    // During a game the room frees a seat only when the host continues without it.
+    if (!seats.some((x) => x.seat === this.local)) {
+      this.wentOnWithoutMe();
+      return;
+    }
     this.away.clear();
     for (const s of this.start.seats) {
       const info = seats.find((x) => x.seat === s);
@@ -143,6 +151,24 @@ export class OnlineGame {
     if (this.session.applyDrop(seat, frame, fromBase64(data))) this.wentOn(seat);
   }
 
+  /**
+   * Ends this player's game after the host continued without them. The host's game stops sending to a seat it
+   * dropped, so this one would otherwise wait for it forever.
+   */
+  wentOnWithoutMe(): void {
+    if (this.over) return;
+    this.over = true;
+    report('dropped-me', this.diagnostics());
+    this.stop?.();
+    if (this.probeTimer) clearInterval(this.probeTimer);
+    this.game.audio.stopAll();
+    this.game.question.answeredBy = null;
+    this.mesh.close();
+    this.room.close();
+    this.hud.update('', '');
+    this.hud.waiting('Disconnected', 'Your game stopped responding.', { label: 'Main menu', onClick: () => this.onExit() });
+  }
+
   private wentOn(seat: number): void {
     this.dropped.add(seat);
     this.notice = { text: `${this.name(seat)} left the game.`, until: performance.now() + NOTICE_MS };
@@ -150,7 +176,7 @@ export class OnlineGame {
 
   private dropSeat(seat: number): void {
     if (this.dropped.has(seat)) return;
-    const offer = this.session.dropOffer(seat);
+    const offer = this.session.dropOffer(seat, Math.floor(DROP_MAX / 4) * 3);
     if (!this.session.applyDrop(seat, offer.frame, offer.data)) return;
     this.wentOn(seat);
     this.room.send({ type: 'drop', seat, frame: offer.frame, data: toBase64(offer.data) });
