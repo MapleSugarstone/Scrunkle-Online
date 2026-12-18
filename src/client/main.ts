@@ -9,7 +9,7 @@ import { ReplayRecorder, replayName, runtimeState, snapshotState } from './repla
 import { ReplayOffer } from './replay-offer.ts';
 import { loadReplay } from './replay-store.ts';
 import { runReplayViewer, videoType, type VideoOptions, type VideoQuality } from './replay-viewer.ts';
-import { codeFiles, keepSaving, loadSave } from './saves.ts';
+import { codeFiles, saveForOnline, startOffline, startOnline } from './saves.ts';
 import { DISPLAY_NAMES, loadDisplay, loadWearHats, nextDisplay, saveDisplay, saveWearHats } from './display.ts';
 import { wearHats } from '../game/hats.ts';
 import { Toast } from './toast.ts';
@@ -22,7 +22,7 @@ import { report } from '../net/report.ts';
 import { BUILD, cancelRoom, hostRoom, joinRoom, onlineAvailable, RoomClient } from '../net/room-client.ts';
 import type { PlayerInput } from '../engine/io.ts';
 import { STAGE_H, STAGE_W } from '../engine/defs.ts';
-import type { SeatInfo, StartInfo } from '../net/protocol.ts';
+import { SAVE_MAX, type SeatInfo, type StartInfo } from '../net/protocol.ts';
 
 const stageWrap = document.getElementById('stage-wrap')!;
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -172,19 +172,20 @@ const lobby = new Lobby(overlay, {
     lobby.hide();
     input.enabled = true;
     // The browser's save goes in first, and keys set under Controls replace Player 1's saved keys.
-    loadSave(game.rt);
+    const save = startOffline(() => game.rt);
+    if (save.loaded) toast.show('Loaded your save from this browser.', 3000);
     const own = savedControls();
     if (own) applyToPlayerOne(game.rt, own);
     touch.setPlaying(true);
     game.audio.resume();
     const replay = recorder(game.rt.t0, false, []);
     const bar = leaveBar();
-    const stopSaving = keepSaving(() => game.rt);
     const saveCodes = codeFiles((name) => toast.show(`Saved ${name}.`, 4000));
     const stopLoop = startFixedLoop(
       () => {
         const p = sampleLocal();
         game.step([p]);
+        save.afterFrame();
         replay.frame([p], runtimeState(game.rt));
       },
       () => {
@@ -194,7 +195,7 @@ const lobby = new Lobby(overlay, {
     );
     stopPlaying = () => {
       stopLoop();
-      stopSaving();
+      save.stop();
       bar.remove();
     };
   },
@@ -231,7 +232,9 @@ const lobby = new Lobby(overlay, {
     connect(r.room, name);
   },
   start(delay) {
-    room?.send({ type: 'start', t0: localT0(), delay });
+    // Every player's game starts from the host's save.
+    const save = saveForOnline(SAVE_MAX);
+    room?.send({ type: 'start', t0: localT0(), delay, ...(save !== undefined ? { save } : {}) });
   },
   leave() {
     if (hosting && code) void cancelRoom(code);
@@ -366,9 +369,14 @@ function begin(start: StartInfo): void {
   }
   game.rt = Game.createRuntime({ seed: start.seed, t0: start.t0 });
   const names = new Map(seats.map((s) => [s.seat, s.name]));
+  // The save goes in before the rollback session takes its first snapshot.
+  const isHost = room.seat === host;
+  const save = startOnline(() => game.rt, start.save, isHost);
+  if (save.loaded) toast.show(isHost ? 'Loaded your save from this browser.' : `Playing from ${names.get(host) ?? 'the host'}'s save.`, 3000);
   const hud = new Hud(page, () => backToStart(), overlay);
   stopPlaying = () => {
     // Leaving says goodbye to the others and closes the room and the direct links.
+    save.stop();
     online?.leave();
     hud.remove();
     online = null;
@@ -378,6 +386,7 @@ function begin(start: StartInfo): void {
   };
   online = new OnlineGame(game, room, mesh, start, room.seat, names, hud, host);
   online.onExit = () => backToStart();
+  online.onDrawn = () => save.afterFrame();
   (window as unknown as { __online: OnlineGame }).__online = online;
   // Online, a frame is recorded once every player's input for it is confirmed.
   const replay = recorder(start.t0, true, start.seats.map((s) => names.get(s) ?? `P${s + 1}`));

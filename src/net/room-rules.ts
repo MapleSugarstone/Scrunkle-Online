@@ -83,7 +83,7 @@ export class RoomRules {
       case 'start': {
         if (seat !== this.d.host || this.d.start) return { out };
         const seats = this.d.seats.map((s, i) => (s && s.connected ? i : -1)).filter((i) => i >= 0);
-        this.d.start = { seed: seed(), t0: m.t0, seats, delay: m.delay };
+        this.d.start = { seed: seed(), t0: m.t0, seats, delay: m.delay, ...(m.save !== undefined ? { save: m.save } : {}) };
         out.push({ seat: -1, m: { type: 'go', start: this.d.start } });
         return { out };
       }

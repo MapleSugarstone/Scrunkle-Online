@@ -80,6 +80,8 @@ export class OnlineGame {
   host: number;
   /** Leaves the game from the panel shown after the host continued without this player. */
   onExit: () => void = () => {};
+  /** Runs after each drawn frame. */
+  onDrawn: () => void = () => {};
 
   constructor(
     public game: Game,
@@ -222,6 +224,7 @@ export class OnlineGame {
       () => {
         this.game.present();
         this.updateHud();
+        this.onDrawn();
       },
     );
   }

@@ -9,6 +9,8 @@ export const FRAME_MAX = 16_384;
 export const SIGNAL_MAX = 12_000;
 export const RELAY_MAX = 2_048;
 export const DROP_MAX = 6_000;
+/** Characters of the host's save that a game start may carry. A new save is about 3,500. */
+export const SAVE_MAX = 12_000;
 /** Seconds a dropped player's seat is held for a rejoin. */
 export const HOLD_SECONDS = 60;
 
@@ -26,12 +28,14 @@ export interface StartInfo {
   seats: number[];
   /** Input delay in frames. */
   delay: number;
+  /** The host's save, which every player's game loads before its first frame. The room never reads it. */
+  save?: string;
 }
 
 export type ToRoom =
   | { type: 'hello'; build: string; name: string }
   | { type: 'hello'; build: string; resume: string }
-  | { type: 'start'; t0: number; delay: number }
+  | { type: 'start'; t0: number; delay: number; save?: string }
   | { type: 'signal'; to: number; data: string }
   | { type: 'relay'; to: number; data: string }
   /** Host only: continue without a seat that left; its input is empty after `frame`. */
@@ -113,10 +117,12 @@ function readSeats(v: unknown): SeatInfo[] | undefined {
 }
 
 export function readStart(v: unknown): StartInfo | undefined {
-  const o = obj(v, ['seed', 't0', 'seats', 'delay']);
+  const o = obj(v, ['seed', 't0', 'seats', 'delay', 'save'], ['seed', 't0', 'seats', 'delay']);
   if (!o || !whole(o.seed, 0, 0xffffffff) || !whole(o.t0, 0, 9e15) || !whole(o.delay, 0, 8)) return NO;
   if (!Array.isArray(o.seats) || o.seats.length < 1 || o.seats.length > SEATS || !o.seats.every(isSeat)) return NO;
-  return { seed: o.seed, t0: o.t0, seats: [...(o.seats as number[])], delay: o.delay };
+  const save = own(o, 'save') ? text(o.save, SAVE_MAX) : NO;
+  if (own(o, 'save') && save === NO) return NO;
+  return { seed: o.seed, t0: o.t0, seats: [...(o.seats as number[])], delay: o.delay, ...(save !== NO ? { save } : {}) };
 }
 
 export function readClient(raw: unknown): { m: ToRoom } | { why: string } {
@@ -138,8 +144,11 @@ function clientMessage(o: Obj): ToRoom | undefined {
       return h && isBuild(h.build) && name ? { type: 'hello', build: h.build, name } : NO;
     }
     case 'start': {
-      const s = obj(o, ['type', 't0', 'delay']);
-      return s && whole(s.t0, 0, 9e15) && whole(s.delay, 0, 8) ? { type: 'start', t0: s.t0, delay: s.delay } : NO;
+      const s = obj(o, ['type', 't0', 'delay', 'save'], ['type', 't0', 'delay']);
+      if (!s || !whole(s.t0, 0, 9e15) || !whole(s.delay, 0, 8)) return NO;
+      if (!own(s, 'save')) return { type: 'start', t0: s.t0, delay: s.delay };
+      const save = text(s.save, SAVE_MAX);
+      return save !== NO ? { type: 'start', t0: s.t0, delay: s.delay, save } : NO;
     }
     case 'signal': {
       const s = obj(o, ['type', 'to', 'data']);

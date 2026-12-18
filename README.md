@@ -22,7 +22,7 @@ Detected controllers work in the standard layout. The left stick or the D-pad mo
 
 ### Saves
 
-Your progress stays in-browser. "Save" downloads your code as "SRT Executive Showdown save.txt." "Load" asks for a code: paste one, or upload a .txt file. A loaded code becomes the browser's save. The game ends every code with "|", and loading such a code adds an empty value that turns the next unlock into an unreadable value in later codes. This port bypasses this by rejecting the extra character. Art mode codes download and open the same way, as SRT Executive Showdown art.txt. Online games start from the game's own data on every computer, so all players start the same and they never modify your save.
+Your progress stays in-browser, so you don't need to load a code each visit. Once the browser has a save, the game loads it when you play offline or host an online game, and opens on the main menu without the warnings and opening cutscene. "Save" downloads your code as "SRT Executive Showdown save.txt." "Load" asks for a code: paste one, or upload a .txt file. A loaded code becomes the browser's save. The game ends every code with "|", and loading such a code adds an empty value that turns the next unlock into an unreadable value in later codes. This port bypasses this by rejecting the extra character. Art mode codes download and open the same way, as SRT Executive Showdown art.txt. Online games start from the host's save on every computer, so all players start the same. The host's browser keeps the progress from the game, and the other players' saves stay as they were.
 
 ### Replays
 
@@ -38,7 +38,7 @@ Before a player's first online game, the page says that playing online shares IP
 2. The other enters the code and chooses **Join**.
 3. The host picks the input delay and starts the game.
 
-Your keys from Controls play your own player, so both players can use the same keys. In matches and on character select each player controls their own fighter. In the other menus both players' keys count as Player 1's, so either player can move through them. When the game asks for a save or art code, the host answers, and the other players' keys do nothing until the host does. One frame of input delay (33 ms) suits most connections. Two frames give fewer visible corrections on links slower than about 100 ms.
+Your keys from Controls play your own player, so both players can use the same keys. In matches and on character select each player controls their own fighter. In the other menus both players' keys count as Player 1's, so either player can move through them. Every player's game starts from the host's browser save, so nobody needs to load a code at the start. When the game asks for a save or art code, the host answers, and the other players' keys do nothing until the host does. One frame of input delay (33 ms) suits most connections. Two frames give fewer visible corrections on links slower than about 100 ms.
 
 ## Hosting build locally
 

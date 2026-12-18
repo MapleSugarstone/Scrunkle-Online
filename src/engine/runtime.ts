@@ -129,6 +129,8 @@ export class Runtime {
   paused = false;
   /** Frames spent paused, which the game clock leaves out. */
   pausedFrames = 0;
+  /** For the page: runs at the end of every frame, also when a rollback runs a frame again. Snapshots leave it out. */
+  afterFrame: ((rt: Runtime) => void) | null = null;
 
   /** For tools: every thread step in a frame range as frame, tick, sprite, hat block id and status after the step. */
   trace: { from: number; to: number; log: unknown[][]; state?: () => unknown } | null = null;
@@ -210,6 +212,11 @@ export class Runtime {
 
   /** Runs one frame with the given per-player inputs. */
   stepFrame(inputs: PlayerInput[]): void {
+    this.runFrame(inputs);
+    this.afterFrame?.(this);
+  }
+
+  private runFrame(inputs: PlayerInput[]): void {
     this.frame++;
     this.siteDraws.clear();
     this.frameLog = { pen: [], sound: [] };

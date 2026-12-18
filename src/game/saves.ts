@@ -13,6 +13,12 @@ export const SAVE_LISTS = ['!SAVE_DATA', '!Global_GameSettings', '!G_Keybinds'];
 /** Stage variables to keep. This game keeps its progress in lists only. */
 export const SAVE_VARS: string[] = [];
 
+/**
+ * The setting the stage reads in the first frame to skip the warnings and opening cutscene: item 5 of
+ * `!Global_GameSettings`. The settings menu calls it "disable in-game cutscenes", so it also turns off story scenes.
+ */
+export const SKIP_INTRO = { list: '!Global_GameSettings', item: 5 };
+
 /** The game asks only for save and art codes, so the question box also takes a text file as the answer. */
 export const CODE_ANSWERS = true;
 
